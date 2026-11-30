@@ -1,0 +1,129 @@
+<template>
+  <style>
+    @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jbmono.woff2") format("woff2"); font-weight: 100 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0c0f; font-family: "Inter"; color: #15171a; }
+    #js-paper { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 70% at 60% 45%, #faf7f0 0%, #f0ebe0 70%, #e2dccf 100%); clip-path: circle(0px at 960px 540px); }
+    #js-kick { position: absolute; left: 150px; top: 250px; font-family: "JetBrains Mono"; font-size: 26px; font-weight: 600; letter-spacing: 0.1em; color: #a9471f; }
+    #js-title { position: absolute; left: 144px; top: 290px; font-size: 150px; font-weight: 800; letter-spacing: -0.045em; }
+    #js-sub { position: absolute; left: 150px; top: 480px; width: 640px; font-size: 36px; line-height: 1.3; color: #55585e; }
+    .js-cap { position: absolute; left: 150px; top: 640px; width: 660px; font-size: 34px; font-weight: 600; line-height: 1.25; }
+    .js-cap b { color: #a9471f; }
+    #js-chips { position: absolute; left: 150px; top: 820px; display: flex; gap: 12px; }
+    .js-chip { font-family: "JetBrains Mono"; font-size: 24px; font-weight: 600; border: 2px solid #d6cfc0; background: #fffdf8; border-radius: 999px; padding: 8px 20px; }
+    #js-card { position: absolute; left: 940px; top: 150px; width: 820px; height: 780px; background: #fffdf8; border-radius: 30px; overflow: hidden;
+      box-shadow: 0 40px 100px rgba(60,45,20,0.18), inset 0 0 0 1.5px rgba(20,22,26,0.06); }
+    #js-top { position: absolute; left: 0; top: 0; width: 820px; height: 64px; background: #f1ece2; }
+    .js-dot { position: absolute; top: 24px; width: 16px; height: 16px; border-radius: 50%; background: #d6cfc0; }
+    #js-url { position: absolute; left: 130px; top: 14px; height: 36px; padding: 0 22px; line-height: 36px; border-radius: 18px; background: #fffdf8; font-family: "JetBrains Mono"; font-size: 20px; color: #6b6e73; }
+    #js-hk { position: absolute; left: 50px; top: 104px; font-family: "JetBrains Mono"; font-size: 20px; font-weight: 600; letter-spacing: 0.1em; color: #a9471f; }
+    #js-ht { position: absolute; left: 50px; top: 136px; font-size: 52px; font-weight: 800; letter-spacing: -0.03em; }
+    #js-pl { position: absolute; left: 50px; top: 252px; font-size: 24px; font-weight: 600; color: #6b6e73; }
+    #js-track { position: absolute; left: 50px; top: 296px; width: 720px; height: 22px; border-radius: 11px; background: #ece5d7; overflow: hidden; }
+    #js-fill { position: absolute; inset: 0; border-radius: 11px; background: linear-gradient(90deg, #c8f169, #8fc43a); transform-origin: 0 50%; }
+    #js-don, #js-shr { position: absolute; top: 380px; width: 340px; height: 84px; border-radius: 42px; text-align: center; line-height: 84px; font-size: 30px; font-weight: 700; }
+    #js-don { left: 50px; background: #15171a; color: #fffdf8; }
+    #js-shr { left: 410px; border: 2.5px solid #15171a; }
+    #js-det { position: absolute; left: 50px; top: 510px; width: 720px; height: 220px; border-radius: 22px; background: #f6f1e7; border: 2px solid #e4dccb; opacity: 0; }
+    .js-row { position: absolute; left: 34px; width: 650px; font-size: 26px; color: #6b6e73; }
+    .js-row i { position: absolute; left: 270px; font-style: normal; font-family: "JetBrains Mono"; font-weight: 700; color: #15171a; letter-spacing: 0.12em; }
+    #js-shs { position: absolute; left: 50px; top: 530px; display: flex; gap: 16px; }
+    .js-sh { width: 226px; height: 76px; border-radius: 38px; text-align: center; line-height: 76px; font-size: 26px; font-weight: 700; color: #fffdf8; opacity: 0; }
+    #js-ok { position: absolute; left: 50px; top: 640px; padding: 14px 26px; border-radius: 999px; background: #eaf7cf; color: #3f5a10; font-size: 26px; font-weight: 700; opacity: 0; }
+    #js-ov { position: absolute; inset: 0; background: rgba(21,23,26,0.45); opacity: 0; }
+    #js-mod { position: absolute; left: 110px; top: 200px; width: 600px; height: 380px; border-radius: 28px; background: #fffdf8; box-shadow: 0 30px 80px rgba(0,0,0,0.3); opacity: 0; }
+    #js-lock { position: absolute; left: 260px; top: 36px; width: 80px; height: 90px; }
+    #js-mt { position: absolute; left: 0; width: 600px; top: 140px; text-align: center; font-size: 38px; font-weight: 800; letter-spacing: -0.02em; }
+    #js-ms { position: absolute; left: 0; width: 600px; top: 196px; text-align: center; font-size: 24px; color: #6b6e73; }
+    #js-no, #js-yes { position: absolute; top: 270px; width: 250px; height: 76px; border-radius: 38px; text-align: center; line-height: 76px; font-size: 26px; font-weight: 700; }
+    #js-no { left: 40px; background: #ece5d7; }
+    #js-yes { left: 310px; background: #15171a; color: #fffdf8; }
+    #js-cursor { position: absolute; left: 0; top: 0; width: 60px; height: 78px; }
+    #js-flood { position: absolute; inset: 0; background: #0b0c0f; clip-path: inset(100% 0 0 0); }
+  </style>
+  <div id="root" data-composition-id="jason" data-width="1920" data-height="1080">
+    <div id="js-stage" class="clip" data-start="0" data-duration="9.5" data-track-index="0" style="position:absolute;inset:0">
+      <div id="js-paper">
+        <div id="js-kick">CONTRACT · FRONTEND</div>
+        <div id="js-title">Jason</div>
+        <div id="js-sub">A fundraising site for a child's corrective surgery</div>
+        <div class="js-cap" id="js-c1">Progress from <b>one persisted store</b>, the same figures everywhere</div>
+        <div class="js-cap" id="js-c2"><b>Bank details stay hidden</b> until a donor chooses to give</div>
+        <div class="js-cap" id="js-c3">Sharing the appeal is <b>one tap</b>, the message already written</div>
+        <div id="js-chips"><span class="js-chip">React</span><span class="js-chip">TypeScript</span><span class="js-chip">Zustand</span><span class="js-chip">Framer Motion</span></div>
+        <div id="js-card">
+          <div id="js-top"><span class="js-dot" style="left:28px"></span><span class="js-dot" style="left:54px"></span><span class="js-dot" style="left:80px"></span><span id="js-url">jason-orpin.vercel.app</span></div>
+          <div id="js-hk">MEDICAL APPEAL</div>
+          <div id="js-ht">Corrective surgery</div>
+          <div id="js-pl">Campaign progress</div>
+          <div id="js-track"><div id="js-fill"></div></div>
+          <div id="js-don">Donate</div>
+          <div id="js-shr">Share</div>
+          <div id="js-det">
+            <div class="js-row" style="top:34px">Bank<i>••••••••</i></div>
+            <div class="js-row" style="top:94px">Account name<i>•••••••••••</i></div>
+            <div class="js-row" style="top:154px">Account number<i>•••• •••• ••</i></div>
+          </div>
+          <div id="js-shs"><div class="js-sh" style="background:#1f9d55">WhatsApp</div><div class="js-sh" style="background:#15171a">X</div><div class="js-sh" style="background:#2f5fb3">Facebook</div></div>
+          <div id="js-ok">✓ Appeal message ready to send</div>
+          <div id="js-ov"></div>
+          <div id="js-mod">
+            <svg id="js-lock" viewBox="0 0 80 90"><path id="js-shk" d="M22 42 V28 a18 18 0 0 1 36 0 V42" stroke="#a9471f" stroke-width="8" fill="none" stroke-linecap="round"/><rect x="10" y="40" width="60" height="46" rx="10" fill="#a9471f"/><circle cx="40" cy="62" r="7" fill="#fffdf8"/></svg>
+            <div id="js-mt">Show bank details?</div>
+            <div id="js-ms">Only revealed when you're ready to give</div>
+            <div id="js-no">Cancel</div><div id="js-yes">Show details</div>
+          </div>
+        </div>
+      </div>
+      <svg id="js-cursor" viewBox="0 0 40 52"><path d="M4 3 L4 42 L14 32 L21 48 L28 45 L21 29 L35 29 Z" fill="#15171a" stroke="#fffdf8" stroke-width="3" stroke-linejoin="round"/></svg>
+      <div id="js-flood"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const at = (x, y) => ({ x: x - 6, y: y - 5 });   // the cursor's tip
+      const press = (t) => tl.to("#js-cursor", { scale: 0.84, duration: 0.07, yoyo: true, repeat: 1, transformOrigin: "10% 6%" }, t);
+      const tap = (sel, t) => tl.to(sel, { scale: 0.94, duration: 0.08, yoyo: true, repeat: 1, ease: "power2.out" }, t);
+      // the paper world opens, the page rises into it
+      tl.fromTo("#js-paper", { clipPath: "circle(0px at 960px 540px)" }, { clipPath: "circle(1250px at 960px 540px)", duration: 0.75, ease: "power3.inOut" }, 0);
+      tl.fromTo("#js-card", { y: 220, rotationX: 18, opacity: 0, transformPerspective: 1600 }, { y: 0, rotationX: 0, opacity: 1, duration: 0.9, ease: "expo.out" }, 0.35);
+      tl.fromTo("#js-kick", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.6);
+      tl.fromTo("#js-title", { opacity: 0, y: 30, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power3.out" }, 0.62);
+      tl.fromTo("#js-sub", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.4 }, 0.85);
+      tl.fromTo(".js-chip", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out", stagger: 0.06 }, 1.3);
+      // 1. progress
+      tl.fromTo("#js-fill", { scaleX: 0 }, { scaleX: 0.64, duration: 1.3, ease: "power2.inOut" }, 1.2);
+      // captions swap beat by beat
+      const caps = ["#js-c1", "#js-c2", "#js-c3"], T = [1.35, 3.35, 6.2];
+      caps.forEach((c, i) => {
+        tl.fromTo(c, { opacity: 0, y: 18, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.4, ease: "power3.out" }, T[i]);
+        if (i < 2) tl.to(c, { opacity: 0, y: -18, filter: "blur(8px)", duration: 0.25, ease: "power2.in" }, T[i + 1] - 0.3);
+      });
+      // 2. Donate -> the confirmation modal -> the details unlock
+      tl.fromTo("#js-cursor", { ...at(1900, 1150), opacity: 1 }, { ...at(1160, 612), duration: 0.6, ease: "expo.out" }, 2.5);
+      press(3.1); tap("#js-don", 3.1);
+      tl.to("#js-ov", { opacity: 1, duration: 0.3 }, 3.22);
+      tl.fromTo("#js-mod", { opacity: 0, y: 70, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.5)" }, 3.25);
+      tl.to("#js-cursor", { ...at(1485, 658), duration: 0.55, ease: "power3.inOut" }, 3.7);
+      press(4.4); tap("#js-yes", 4.4);
+      tl.to("#js-shk", { y: -12, duration: 0.25, ease: "back.out(3)" }, 4.5);
+      tl.to("#js-mod", { opacity: 0, y: -30, scale: 0.96, duration: 0.3, ease: "power2.in" }, 4.75);
+      tl.to("#js-ov", { opacity: 0, duration: 0.3 }, 4.8);
+      tl.fromTo("#js-det", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 4.95);
+      tl.fromTo(".js-row i", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, stagger: 0.12 }, 5.15);
+      // 3. Share -> the networks -> one tap
+      tl.to("#js-cursor", { ...at(1520, 612), duration: 0.5, ease: "power3.inOut" }, 5.65);
+      tl.to("#js-det", { opacity: 0, y: 20, duration: 0.3, ease: "power2.in" }, 6.05);
+      press(6.15); tap("#js-shr", 6.15);
+      tl.fromTo(".js-sh", { opacity: 0, y: 30, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.8)", stagger: 0.08 }, 6.3);
+      tl.to("#js-cursor", { ...at(1103, 718), duration: 0.5, ease: "power3.inOut" }, 6.6);
+      press(7.15); tap(".js-sh:first-child", 7.15);
+      tl.fromTo("#js-ok", { opacity: 0, y: 20, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.8)" }, 7.3);
+      tl.to("#js-cursor", { ...at(1950, 1200), opacity: 0, duration: 0.45, ease: "power3.in" }, 7.7);
+      // the dark comes up from below into the stack
+      tl.to("#js-card", { y: -60, duration: 1.0, ease: "power2.in" }, 8.5);
+      tl.fromTo("#js-flood", { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: 0.65, ease: "power3.in" }, 8.85);
+      window.__timelines["jason"] = tl;
+    })();
+  </script>
+</template>

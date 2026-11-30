@@ -1,0 +1,43 @@
+<template>
+  <style>
+    @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jbmono.woff2") format("woff2"); font-weight: 100 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0c0f; font-family: "Inter"; color: #f2f2ee; }
+    .sk-g { position: absolute; width: 1100px; height: 800px; filter: blur(50px); }
+    #sk-g1 { left: 60px; top: 260px; background: radial-gradient(closest-side, rgba(200,241,105,0.2), rgba(200,241,105,0) 70%); }
+    #sk-g2 { left: 820px; top: 80px; background: radial-gradient(closest-side, rgba(233,138,85,0.16), rgba(233,138,85,0) 70%); }
+    #sk-title { position: absolute; left: 0; width: 1920px; top: 96px; text-align: center; font-size: 64px; font-weight: 700; letter-spacing: -0.03em; }
+    .sk-row { position: absolute; left: 330px; width: 1260px; height: 112px; border-radius: 24px; background: linear-gradient(160deg, #1b1f25, #121418);
+      border: 1.5px solid rgba(200,241,105,0.5); box-shadow: 0 0 46px rgba(200,241,105,0.16), 0 24px 60px rgba(0,0,0,0.5); }
+    .sk-row .l { position: absolute; left: 40px; top: 38px; font-family: "JetBrains Mono"; font-size: 26px; font-weight: 600; letter-spacing: 0.06em; color: #c8f169; }
+    .sk-row .t { position: absolute; left: 380px; top: 32px; font-size: 36px; font-weight: 600; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="stack" data-width="1920" data-height="1080">
+    <div id="sk-stage" class="clip" data-start="0" data-duration="4.4" data-track-index="0" style="position:absolute;inset:0">
+      <div class="sk-g" id="sk-g1"></div><div class="sk-g" id="sk-g2"></div>
+      <div id="sk-title">From the interface to production</div>
+      <div class="sk-row" style="top:230px"><span class="l">INTERFACE</span><span class="t">HTML · CSS · Sass · TypeScript · React · Tailwind</span></div>
+      <div class="sk-row" style="top:362px"><span class="l">STATE &amp; MOTION</span><span class="t">Zustand · Framer Motion · localStorage</span></div>
+      <div class="sk-row" style="top:494px"><span class="l">SERVER &amp; DATA</span><span class="t">Node.js · Express · REST APIs · MongoDB</span></div>
+      <div class="sk-row" style="top:626px"><span class="l">INTEGRATIONS</span><span class="t">Google Calendar API · OAuth2 · Resend · Airtable</span></div>
+      <div class="sk-row" style="top:758px"><span class="l">SHIPPING</span><span class="t">Git · GitHub · Vercel · Render · GA4</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(".sk-g", { opacity: 0 }, { opacity: 1, duration: 0.8 }, 0);
+      tl.fromTo("#sk-g1", { x: 0 }, { x: 160, duration: 4.4, ease: "sine.inOut" }, 0);
+      // the layers build from the bottom up, each landing on the one below
+      const rows = gsap.utils.toArray(".sk-row").reverse();
+      rows.forEach((r, i) => {
+        tl.fromTo(r, { opacity: 0, y: 160, rotationX: 30, scale: 0.92, transformPerspective: 1400 }, { opacity: 1, y: 0, rotationX: 0, scale: 1, duration: 0.6, ease: "expo.out" }, 0.15 + i * 0.22);
+        tl.fromTo(r.querySelector(".t"), { opacity: 0, x: -20, filter: "blur(6px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }, 0.3 + i * 0.22);
+      });
+      tl.fromTo("#sk-title", { opacity: 0, filter: "blur(12px)", y: 14 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.45, ease: "power3.out" }, 1.25);
+      // they fold away into the close
+      rows.slice().reverse().forEach((r, i) => tl.to(r, { opacity: 0, y: -40, filter: "blur(10px)", duration: 0.35, ease: "power2.in" }, 3.7 + i * 0.05));
+      tl.to("#sk-title", { opacity: 0, filter: "blur(10px)", duration: 0.3, ease: "power2.in" }, 3.65);
+      window.__timelines["stack"] = tl;
+    })();
+  </script>
+</template>
