@@ -2,6 +2,7 @@
 import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Contours from '../components/Contours.astro';
+import Film from '../components/Film.astro';
 import { person, site } from '../data/site';
 import devPhoto from '../assets/photos/portrait-software.jpg';
 import engPhoto from '../assets/photos/portrait-eng-front.jpg';
@@ -90,6 +91,17 @@ const jsonLd = {
         </a>
       </div>
     </section>
+
+    <div class="landing-film">
+      <Film
+        name="general"
+        kicker="Introduction"
+        title="Both sides of my work, in 36 seconds"
+        description="A short motion-graphics introduction to both sides of my work: the developer side, including the JOPAD booking platform, and the engineering side, including my field work at the NDDC."
+        duration="0:36"
+        tone="light"
+      />
+    </div>
   </main>
 
   <script>
@@ -322,6 +334,20 @@ const jsonLd = {
     .door:hover .door-cta span {
       transform: none;
     }
+  }
+
+  /* ---------- Introduction film ---------- */
+  .landing-film {
+    grid-column: 1 / -1;
+    padding: var(--space-2xl) var(--pad);
+    background: var(--en-bg);
+    color: var(--en-text);
+    border-top: 1px solid var(--en-line);
+  }
+
+  .landing-film > :global(.film) {
+    max-width: var(--max);
+    margin-inline: auto;
   }
 
   /* ---------- Small screens: stacked doors ---------- */

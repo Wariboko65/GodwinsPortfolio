@@ -4,6 +4,7 @@ import Profile from '../../layouts/Profile.astro';
 import Contours from '../../components/Contours.astro';
 import TitleBlock from '../../components/TitleBlock.astro';
 import FieldGallery from '../../components/FieldGallery.astro';
+import Film from '../../components/Film.astro';
 import { person, site } from '../../data/site';
 import { degree, siwes, study, knowledge } from '../../data/engineering';
 import portrait from '../../assets/photos/portrait-eng-front.jpg';
@@ -62,6 +63,17 @@ import portrait from '../../assets/photos/portrait-eng-front.jpg';
       ]}
     />
   </section>
+
+  <div class="wrap film-wrap">
+    <Film
+      name="engineering"
+      kicker="Showreel"
+      title="From the plinth up"
+      description="A 40-second motion-graphics showreel: inspecting 100 W solar street lights at the NDDC, from reinforcement cages and plinth dimensions to night-time checks, and the findings of my hostel solid waste study."
+      duration="0:40"
+      tone="light"
+    />
+  </div>
 
   <section class="research" aria-labelledby="research-title">
     <div class="wrap research-grid">
@@ -445,5 +457,10 @@ import portrait from '../../assets/photos/portrait-eng-front.jpg';
   .cta h2 {
     font-size: var(--step-4);
     max-width: 14em;
+  }
+
+  /* ---------- Film ---------- */
+  .film-wrap {
+    padding-block: var(--space-xl) 0;
   }
 </style>

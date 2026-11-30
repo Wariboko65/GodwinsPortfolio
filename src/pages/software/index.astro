@@ -1,5 +1,6 @@
 ---
 import { Picture } from 'astro:assets';
+import Film from '../../components/Film.astro';
 import Profile from '../../layouts/Profile.astro';
 import { person, site } from '../../data/site';
 import { caseStudies, stack, experience, certification, archive, archiveCount } from '../../data/software';
@@ -45,6 +46,16 @@ const thumbs = archive.flatMap((g) => g.items).slice(0, 4);
       <figcaption class="label">Self-taught since 2020</figcaption>
     </figure>
   </section>
+
+  <div class="wrap film-wrap">
+    <Film
+      name="software"
+      kicker="Showreel"
+      title="From the interface to production"
+      description="A 38-second motion-graphics showreel: my Frontend Mentor builds, one JOPAD booking traced from slot to confirmation email, the Jason campaign site, and the stack I ship with."
+      duration="0:38"
+    />
+  </div>
 
   <!-- Selected work -->
   <section class="section wrap" id="work" aria-labelledby="work-title">
@@ -580,5 +591,10 @@ const thumbs = archive.flatMap((g) => g.items).slice(0, 4);
   .cta h2 {
     font-size: var(--step-4);
     max-width: 14em;
+  }
+
+  /* ---------- Film ---------- */
+  .film-wrap {
+    padding-block: var(--space-xl) 0;
   }
 </style>
