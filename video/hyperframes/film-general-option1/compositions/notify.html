@@ -1,0 +1,31 @@
+<template>
+  <style>
+    @font-face { font-family: "Noto Color Emoji"; src: url("assets/fonts/NotoColorEmoji.ttf") format("truetype"); }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Inter"; }
+    #nt-paper { position: absolute; inset: 0; background: #f2eee5; clip-path: inset(56px 520px 878px 520px round 36px); opacity: 0; }
+    #nt-ban { position: absolute; left: 520px; top: 56px; width: 880px; height: 146px; border-radius: 36px; background: rgba(245,243,238,0.94);
+      box-shadow: 0 24px 70px rgba(0,0,0,0.45); }
+    #nt-ic { position: absolute; left: 26px; top: 28px; width: 90px; height: 90px; border-radius: 22px; background: #a9471f; display: grid; place-items: center; font-family: "Noto Color Emoji"; font-size: 50px; }
+    #nt-t { position: absolute; left: 140px; top: 30px; font-size: 32px; font-weight: 700; color: #15171a; white-space: nowrap; }
+    #nt-b { position: absolute; left: 140px; top: 76px; font-size: 30px; color: #4a4d52; white-space: nowrap; }
+    #nt-now { position: absolute; right: 30px; top: 32px; font-size: 26px; color: #8a8d92; }
+  </style>
+  <div id="root" data-composition-id="notify" data-width="1920" data-height="1080">
+    <div id="nt-stage" class="clip" data-start="0" data-duration="2.6" data-track-index="0" style="position:absolute;inset:0">
+      <div id="nt-paper"></div>
+      <div id="nt-ban"><div id="nt-ic">🦺</div><div id="nt-t">NDDC · Site inspection</div><div id="nt-b">Plinths ready for checking — today, 9:00</div><div id="nt-now">now</div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#nt-ban", { y: -230, scale: 0.96 }, { y: 0, scale: 1, duration: 0.55, ease: "expo.out" }, 0.0);
+      // a tap: the banner gives a little, then becomes the next world
+      tl.to("#nt-ban", { scale: 0.97, duration: 0.09, yoyo: true, repeat: 1, ease: "power2.out" }, 1.15);
+      tl.set("#nt-paper", { opacity: 1 }, 1.32);
+      tl.fromTo("#nt-paper", { clipPath: "inset(56px 520px 878px 520px round 36px)" }, { clipPath: "inset(0px 0px 0px 0px round 0px)", duration: 0.85, ease: "power3.inOut" }, 1.32);
+      tl.to("#nt-ban", { opacity: 0, scale: 1.04, filter: "blur(8px)", duration: 0.3, ease: "power2.in" }, 1.36);
+      window.__timelines["notify"] = tl;
+    })();
+  </script>
+</template>
