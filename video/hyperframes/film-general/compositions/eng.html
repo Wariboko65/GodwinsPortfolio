@@ -1,0 +1,68 @@
+<template>
+  <style>
+    @font-face { font-family: "Newsreader"; src: url("assets/fonts/newsreader.woff2") format("woff2"); font-weight: 200 800; }
+    @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jbmono.woff2") format("woff2"); font-weight: 100 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #f2eee5; font-family: "Inter"; color: #13272e; }
+    #en-glow { position: absolute; left: 900px; top: 120px; width: 1100px; height: 800px; background: radial-gradient(closest-side, rgba(233,138,85,0.32), rgba(233,138,85,0) 70%); filter: blur(30px); }
+    #en-card { position: absolute; left: 150px; top: 180px; width: 720px; height: 720px; border-radius: 34px; background: #f2eee5; box-shadow: 0 30px 90px rgba(19,39,46,0.18), inset 0 0 0 1.5px rgba(19,39,46,0.06); }
+    #en-k { position: absolute; left: 980px; top: 250px; font-family: "JetBrains Mono"; font-size: 26px; font-weight: 600; letter-spacing: 0.08em; color: #a9471f; white-space: nowrap; }
+    #en-t { position: absolute; left: 974px; top: 292px; font-family: "Newsreader"; font-size: 116px; font-weight: 500; letter-spacing: -0.02em; white-space: nowrap; }
+    #en-s { position: absolute; left: 980px; top: 430px; font-family: "Newsreader"; font-style: italic; font-size: 40px; color: #4f5b5e; white-space: nowrap; }
+    .en-p { position: absolute; width: 300px; height: 340px; background: #fbf9f4; padding: 12px 12px 54px; border-radius: 10px; box-shadow: 0 24px 60px rgba(19,39,46,0.2); }
+    .en-p img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 4px; }
+    .en-p p { position: absolute; left: 16px; bottom: 12px; font-family: "JetBrains Mono"; font-size: 24px; font-weight: 700; }
+    #en-prog { position: absolute; left: 560px; top: 330px; width: 800px; height: 420px; border-radius: 34px; background: #fff; box-shadow: 0 30px 90px rgba(19,39,46,0.2); }
+    #en-pl { position: absolute; left: 56px; top: 50px; font-family: "JetBrains Mono"; font-size: 26px; font-weight: 600; letter-spacing: 0.06em; color: #a9471f; }
+    #en-ph { position: absolute; left: 52px; top: 92px; font-family: "Newsreader"; font-size: 60px; font-weight: 500; white-space: nowrap; }
+    #en-track { position: absolute; left: 56px; top: 210px; width: 688px; height: 16px; border-radius: 8px; background: #ebe5d8; overflow: hidden; }
+    #en-fill { position: absolute; inset: 0; background: linear-gradient(90deg, #e98a55, #a9471f); transform-origin: 0 50%; border-radius: 8px; }
+    #en-pct { position: absolute; left: 56px; top: 250px; font-family: "JetBrains Mono"; font-size: 30px; color: #4f5b5e; }
+    #en-kg { position: absolute; left: 50px; top: 236px; font-family: "Newsreader"; font-size: 140px; line-height: 1; color: #a9471f; white-space: nowrap; }
+    #en-kg small { font-size: 0.32em; }
+    #en-meta { position: absolute; left: 470px; top: 300px; font-family: "JetBrains Mono"; font-size: 26px; color: #4f5b5e; line-height: 1.5; }
+    #en-dark { position: absolute; inset: 0; background: #0b0c0f; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="eng" data-width="1920" data-height="1080">
+    <div id="en-stage" style="position:absolute;inset:0">
+      <div id="en-glow"></div>
+      <div id="en-card"></div>
+      <video id="en-plinth" class="clip" src="assets/video/plinth.mp4" muted playsinline data-start="0.3" data-duration="5.6" data-track-index="1" style="position:absolute;left:160px;top:190px;width:700px;height:700px;object-fit:cover;object-position:4% 50%;border-radius:28px"></video>
+      <div id="en-k">NDDC · JULY – DECEMBER 2025</div>
+      <div id="en-t">Field inspection</div>
+      <div id="en-s">Plinth · 450 × 450 × 1000 mm</div>
+      <div class="en-p" id="en-p0" style="left:1000px;top:540px"><img src="assets/img/plinth-measurement.jpg" alt=""><p>Measured</p></div>
+      <div class="en-p" id="en-p1" style="left:1250px;top:560px"><img src="assets/img/earthing-installation.jpg" alt=""><p>Earthed</p></div>
+      <div class="en-p" id="en-p2" style="left:1500px;top:540px"><img src="assets/img/streetlights-night.jpg" alt=""><p>Lit at night</p></div>
+      <div id="en-prog"><div id="en-pl">B.ENG. RESEARCH · HOSTEL WASTE</div><div id="en-ph">Weighing six days…</div>
+        <div id="en-track"><div id="en-fill"></div></div><div id="en-pct"><span id="en-n">0</span>%</div>
+        <div id="en-kg"><span id="en-k2">150.4</span><small> kg</small></div><div id="en-meta">6 days<br>2 hostels<br>9 categories</div></div>
+      <div id="en-dark"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#en-card", { opacity: 0, scale: 0.94, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.6, ease: "expo.out" }, 0.05);
+      tl.fromTo("#en-plinth", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.3);
+      tl.fromTo("#en-glow", { opacity: 0 }, { opacity: 1, duration: 1.2 }, 0.0);
+      tl.fromTo("#en-k", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 0.7);
+      tl.fromTo("#en-t", { opacity: 0, filter: "blur(12px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "power3.out" }, 0.85);
+      tl.fromTo("#en-s", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "power3.out" }, 2.2);
+      ["#en-p0", "#en-p1", "#en-p2"].forEach((p, i) => {
+        tl.fromTo(p, { opacity: 0, y: 160, rotation: [7, -6, 5][i] }, { opacity: 1, y: 0, rotation: [-3, 2, -2][i], duration: 0.6, ease: "expo.out" }, 3.3 + i * 0.28);
+      });
+      // everything clears for one card: the study, weighed like an export bar, then the number
+      tl.to(["#en-card", "#en-plinth", "#en-k", "#en-t", "#en-s", "#en-p0", "#en-p1", "#en-p2"], { opacity: 0, y: -40, filter: "blur(10px)", duration: 0.4, ease: "power3.in", stagger: 0.025 }, 5.5);
+      tl.fromTo("#en-prog", { opacity: 0, scale: 0.92, y: 50 }, { opacity: 1, scale: 1, y: 0, duration: 0.55, ease: "expo.out" }, 5.85);
+      tl.to("#en-glow", { x: -300, y: 80, duration: 1.5, ease: "power2.inOut" }, 5.6);
+      tl.fromTo("#en-fill", { scaleX: 0 }, { scaleX: 1, duration: 1.3, ease: "power2.inOut" }, 6.15);
+      const c = { v: 0 }, n = document.getElementById("en-n");
+      tl.fromTo(c, { v: 0 }, { v: 100, duration: 1.3, ease: "power2.inOut", onUpdate: () => (n.textContent = Math.round(c.v)) }, 6.15);
+      tl.to(["#en-track", "#en-pct", "#en-ph"], { opacity: 0, y: -16, duration: 0.25, ease: "power2.in" }, 7.5);
+      tl.fromTo("#en-kg", { opacity: 0, scale: 1.4, filter: "blur(14px)", transformOrigin: "0% 60%" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 7.6);
+      tl.fromTo("#en-meta", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 7.85);
+      tl.fromTo("#en-dark", { opacity: 0 }, { opacity: 1, duration: 0.55, ease: "power2.inOut" }, 8.45);
+      window.__timelines["eng"] = tl;
+    })();
+  </script>
+</template>
