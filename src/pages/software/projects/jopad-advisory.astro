@@ -2,6 +2,12 @@
 import Profile from '../../../layouts/Profile.astro';
 import CaseHeader from '../../../components/CaseHeader.astro';
 import CaseNext from '../../../components/CaseNext.astro';
+import Shot from '../../../components/Shot.astro';
+import home from '../../../assets/projects/jopad-home.png';
+import phone from '../../../assets/projects/jopad-phone.png';
+import day from '../../../assets/projects/jopad-booking-day.png';
+import time from '../../../assets/projects/jopad-booking-time.png';
+import insights from '../../../assets/projects/jopad-insights.png';
 import { person } from '../../../data/site';
 
 // JOPAD's frontend is vanilla HTML, CSS and JavaScript. It is not a React app.
@@ -37,6 +43,16 @@ const flow = [
       { term: 'Live site', value: 'jopadconsulting.com', href: 'https://jopadconsulting.com/' },
     ]}
   />
+
+  <div class="wrap lead-shot">
+    <Shot
+      src={home}
+      alt="JOPAD Advisory home page: the headline “Strategic Legal Guidance for Regulated Businesses” over a glass office building, with buttons to start an advisory conversation and see solutions."
+      phone={phone}
+      phoneAlt="The same home page on a phone, with the navigation collapsed into a menu button."
+      caption="jopadconsulting.com on desktop and phone."
+    />
+  </div>
 
   <section class="wrap layers-wrap" aria-labelledby="layers-title">
     <h2 id="layers-title" class="label">How it is put together</h2>
@@ -80,6 +96,20 @@ const flow = [
         ))
       }
     </ol>
+    <div class="booking-shots">
+      <Shot
+        src={day}
+        alt="Booking page, step one: a 30-minute advisory session with a calendar for choosing a day."
+        caption="Step 1: choose a day."
+        sizes="(min-width: 56rem) 36rem, 100vw"
+      />
+      <Shot
+        src={time}
+        alt="Booking page, step two: the chosen date with a grid of available half-hour time slots from 9:00 AM to 4:30 PM."
+        caption="Step 2: choose from the available time slots."
+        sizes="(min-width: 56rem) 36rem, 100vw"
+      />
+    </div>
   </section>
 
   <div class="wrap body">
@@ -121,6 +151,12 @@ const flow = [
           schema, REST endpoints, and a frontend with live search, category filters and a responsive carousel that
           rotates on its own.
         </p>
+        <Shot
+          src={insights}
+          alt="The Insights page: a header photo, category filter buttons, a search box and article cards with titles, dates and Download PDF buttons."
+          caption="The Insights page, with category filters, search and downloadable articles."
+          sizes="(min-width: 56rem) 40rem, 100vw"
+        />
       </div>
     </section>
 
@@ -150,6 +186,22 @@ const flow = [
 </Profile>
 
 <style>
+  .lead-shot {
+    padding-bottom: var(--space-2xl);
+  }
+
+  .booking-shots {
+    display: grid;
+    gap: var(--space-l);
+    margin-top: var(--space-xl);
+  }
+
+  @media (min-width: 56rem) {
+    .booking-shots {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
   .layers-wrap {
     display: grid;
     gap: var(--space-m);

@@ -33,6 +33,10 @@ const jsonLd = {
       <p class="intro-line">
         I write software and I trained as an environmental engineer. Pick the side of my work you came to see.
       </p>
+      <a class="watch" href="#film-general">
+        <span class="watch-icon" aria-hidden="true"><svg viewBox="0 0 16 16" width="10" height="10"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></span>
+        Watch the 36-second intro
+      </a>
       <p class="resume" hidden data-resume>
         Last time you were looking at the <a data-resume-link href="/software">Software profile</a>.
       </p>
@@ -99,7 +103,7 @@ const jsonLd = {
         title="Both sides of my work, in 36 seconds"
         description="A short motion-graphics introduction to both sides of my work: the developer side, including the JOPAD booking platform, and the engineering side, including my field work at the NDDC."
         duration="0:36"
-        tone="light"
+        layout="centered"
       />
     </div>
   </main>
@@ -339,15 +343,42 @@ const jsonLd = {
   /* ---------- Introduction film ---------- */
   .landing-film {
     grid-column: 1 / -1;
-    padding: var(--space-2xl) var(--pad);
-    background: var(--en-bg);
-    color: var(--en-text);
-    border-top: 1px solid var(--en-line);
+    padding: var(--space-2xl) var(--pad) var(--space-3xl);
+    background: var(--sw-bg);
+    color: var(--sw-text);
+    scroll-margin-top: var(--space-l);
   }
 
-  .landing-film > :global(.film) {
-    max-width: var(--max);
-    margin-inline: auto;
+  /* "Watch the intro" link under the name. */
+  .watch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-top: var(--space-2xs);
+    padding: 0.5rem 0.95rem 0.5rem 0.55rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-size: var(--step--1);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .watch-icon {
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .watch-icon svg {
+    color: var(--bg);
+    margin-left: 1px;
+  }
+
+  .watch:hover {
+    text-decoration: underline;
   }
 
   /* ---------- Small screens: stacked doors ---------- */
@@ -399,6 +430,24 @@ const jsonLd = {
 
     .door--engineering {
       border-top: 0;
+    }
+
+    .landing-film {
+      background: none;
+      color: #fff;
+      padding-top: var(--space-xl);
+    }
+
+    .landing-film :global(.film-text) {
+      mix-blend-mode: difference;
+    }
+
+    .landing-film :global(.film-frame) {
+      box-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.55);
+    }
+
+    .watch-icon svg {
+      color: #000;
     }
 
     .door-media {

@@ -2,6 +2,11 @@
 import Profile from '../../../layouts/Profile.astro';
 import CaseHeader from '../../../components/CaseHeader.astro';
 import CaseNext from '../../../components/CaseNext.astro';
+import Shot from '../../../components/Shot.astro';
+import why from '../../../assets/projects/jason-why.png';
+import phone from '../../../assets/projects/jason-phone.png';
+import modal from '../../../assets/projects/jason-modal.png';
+import progress from '../../../assets/projects/jason-progress.png';
 import { person } from '../../../data/site';
 
 const pieces = [
@@ -41,6 +46,16 @@ const pieces = [
     ]}
   />
 
+  <div class="wrap lead-shot">
+    <Shot
+      src={why}
+      alt="The “Why Jason Needs Your Help” section: three cards titled A Brave Young Boy, Daily Struggles and Hope Through Surgery."
+      phone={phone}
+      phoneAlt="The campaign progress card on a phone: ₦23,000,000 raised of a ₦75,000,000 goal from 146 donors, with a Donate Now button."
+      caption="jason-orpin.vercel.app on desktop and phone. Photos of Jason are left out here to protect his privacy."
+    />
+  </div>
+
   <section class="wrap section gate-section" aria-labelledby="gate-title">
     <div class="gate-intro">
       <p class="label">The decision that shaped the build</p>
@@ -49,6 +64,13 @@ const pieces = [
         A fundraising page has to publish where the money goes. Leaving account numbers in plain view also invites
         misuse. The compromise was an explicit, deliberate step.
       </p>
+      <Shot
+        src={modal}
+        alt="The Confirm Your Intent modal: “To protect the privacy of the beneficiary, donation details are only revealed to genuine supporters. By proceeding, you confirm your intent to make a donation.” with Cancel and Yes, show Details buttons."
+        caption="Step 3, the confirmation modal, as it appears on the live site."
+        sizes="(min-width: 56rem) 26rem, 100vw"
+        class="modal-shot"
+      />
     </div>
     <ol class="gate" aria-label="How a donor reaches the bank details">
       <li>
@@ -87,6 +109,13 @@ const pieces = [
         ))
       }
     </dl>
+    <Shot
+      src={progress}
+      alt="The Campaign Progress section: goal ₦75,000,000, raised ₦23,000,000, 146 donors, a progress bar at 31%, and dated campaign updates."
+      caption="Campaign progress, with dated updates beside it."
+      sizes="(min-width: 56rem) 56rem, 100vw"
+      class="progress-shot"
+    />
   </section>
 
   <section class="wrap block" aria-labelledby="why-title">
@@ -112,6 +141,20 @@ const pieces = [
 </Profile>
 
 <style>
+  .lead-shot {
+    padding-bottom: var(--space-2xl);
+  }
+
+  .gate-intro :global(.modal-shot) {
+    margin-top: var(--space-m);
+    max-width: 26rem;
+  }
+
+  .wrap > :global(.progress-shot) {
+    margin-top: var(--space-xl);
+    max-width: 56rem;
+  }
+
   .gate-section {
     display: grid;
     gap: var(--space-xl);

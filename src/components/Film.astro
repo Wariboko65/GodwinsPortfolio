@@ -8,12 +8,13 @@ interface Props {
   description: string; // what the film shows, for people who can't or won't play it
   duration: string; // e.g. "0:36"
   tone?: 'dark' | 'light';
+  layout?: 'split' | 'centered';
 }
-const { name, kicker, title, description, duration, tone = 'dark' } = Astro.props;
+const { name, kicker, title, description, duration, tone = 'dark', layout = 'split' } = Astro.props;
 const id = `film-${name}`;
 ---
 
-<section class={`film film--${tone}`} aria-labelledby={`${id}-t`}>
+<section class={`film film--${tone} film--${layout}`} id={id} aria-labelledby={`${id}-t`}>
   <div class="film-text">
     <p class="film-kicker">{kicker} · {duration}</p>
     <h2 id={`${id}-t`}>{title}</h2>
@@ -79,8 +80,24 @@ const id = `film-${name}`;
     aspect-ratio: 16 / 9;
   }
 
+  /* Centred: heading above, film below, both on the page's centre line. */
+  .film--centered {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .film--centered .film-text {
+    justify-items: center;
+    max-width: 36rem;
+  }
+
+  .film--centered .film-frame {
+    width: 100%;
+    max-width: 60rem;
+  }
+
   @media (min-width: 56rem) {
-    .film {
+    .film--split {
       grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
       gap: var(--space-2xl);
     }
