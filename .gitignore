@@ -8,3 +8,4 @@ __pycache__/
 
 # HyperFrames render scratch directories
 video/renders/work-*/
+video/renders/.*.hf-transaction-*/
