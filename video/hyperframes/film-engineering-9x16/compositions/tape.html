@@ -1,0 +1,77 @@
+<template>
+  <style>
+    @font-face { font-family: "Newsreader"; src: url("assets/fonts/newsreader.woff2") format("woff2"); font-weight: 200 800; }
+    @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jbmono.woff2") format("woff2"); font-weight: 100 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #10283a; font-family: "Inter"; color: #eef4f6; }
+    .bp-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(207,227,238,0.13) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(207,227,238,0.13) 1.5px, transparent 1.5px),
+      linear-gradient(rgba(207,227,238,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(207,227,238,0.05) 1px, transparent 1px);
+      background-size: 200px 200px, 200px 200px, 40px 40px, 40px 40px; }
+    .bp-vig { position: absolute; inset: 0; background: radial-gradient(ellipse 75% 75% at 50% 50%, rgba(16,40,58,0) 40%, rgba(6,16,24,0.6) 100%); }
+    #tp-win { position: absolute; left: 230px; top: 505px; width: 1500px; height: 64px; overflow: hidden; }
+    #tp-strip { position: absolute; left: 0; top: 4px; width: 1500px; height: 56px; border-radius: 4px;
+      background: linear-gradient(180deg, #f6cf45, #e9b92a);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
+    #tp-ticks { position: absolute; inset: 0; background-image: repeating-linear-gradient(90deg, #2a2208 0 2px, transparent 2px 20px), repeating-linear-gradient(90deg, #2a2208 0 3px, transparent 3px 100px);
+      background-size: 100% 16px, 100% 30px; background-repeat: repeat-x; background-position: right 0 top 0, right 0 top 0; direction: rtl; }
+    .tp-n { position: absolute; top: 28px; font-family: "JetBrains Mono"; font-size: 20px; font-weight: 700; color: #2a2208; }
+    #tp-hook { position: absolute; right: 0; top: -6px; width: 14px; height: 68px; background: linear-gradient(90deg, #9aa3a8, #e1e6e8, #8a9297); border-radius: 3px; }
+    #tp-case { position: absolute; left: 70px; top: 447px; width: 180px; height: 180px; border-radius: 44px; background: linear-gradient(150deg, #f4c93a, #d9a514);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45), inset 0 0 0 6px rgba(0,0,0,0.12); }
+    #tp-case i { position: absolute; left: 45px; top: 45px; width: 90px; height: 90px; border-radius: 50%; background: radial-gradient(circle, #2f3438 0 30%, #1b1f22 31% 60%, #3a4046 61%); }
+    #tp-read { position: absolute; left: 0; top: 420px; padding: 8px 18px; border-radius: 999px; background: #e98a55; color: #10283a; font-family: "JetBrains Mono"; font-size: 26px; font-weight: 700; white-space: nowrap; }
+    #tp-kick { position: absolute; left: 0; width: 1920px; top: 300px; text-align: center; font-family: "JetBrains Mono"; font-size: 28px; font-weight: 600; letter-spacing: 0.16em; color: #cfe3ee; }
+    #tp-title { position: absolute; left: 0; width: 1920px; top: 640px; text-align: center; font-family: "Newsreader"; font-size: 118px; font-weight: 500; letter-spacing: -0.02em; white-space: nowrap; }
+    #tp-title span { display: inline-block; }
+    #tp-title em { color: #7cc6b8; }
+    #tp-sub { position: absolute; left: 0; width: 1920px; top: 820px; text-align: center; font-family: "JetBrains Mono"; font-size: 26px; font-weight: 600; letter-spacing: 0.1em; color: #8fb0c0; }
+  </style>
+  <style>/* 9:16 layout */
+    #tp-win { left: 170px; top: 600px; width: 780px; }
+    #tp-strip { width: 780px; }
+    #tp-case { left: 10px; top: 542px; }
+    #tp-read { top: 515px; }
+    #tp-kick { width: 1080px; top: 380px; }
+    #tp-title { width: 1080px; top: 720px; font-size: 116px; line-height: 1.02; }
+    #tp-title span { display: block; }
+    #tp-sub { left: 120px; width: 840px; top: 1110px; font-size: 24px; line-height: 1.6; }
+  </style>
+  <div id="root" data-composition-id="tape" data-width="1080" data-height="1920">
+    <div id="tp-stage" class="clip" data-start="0" data-duration="5.6" data-track-index="0" style="position:absolute;inset:0">
+      <div class="bp-grid" id="tp-grid"></div><div class="bp-vig"></div>
+      <div id="tp-kick">JOHN GODWIN OAMIEN</div>
+      <div id="tp-win"><div id="tp-strip"><div id="tp-ticks"></div><div id="tp-hook"></div></div></div>
+      <div id="tp-case"><i></i></div>
+      <div id="tp-read">0 mm</div>
+      <div id="tp-title"><span>Civil&nbsp;&amp;&nbsp;</span><span><em>Environmental</em>&nbsp;</span><span>Engineer</span></div>
+      <div id="tp-sub">B.ENG · UNIVERSITY OF PORT HARCOURT · 2020 – 2026</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // numbers along the tape, counted from the hook end (right) toward the case
+      const strip = document.getElementById("tp-strip");
+      for (let k = 1; k <= 7; k++) strip.insertAdjacentHTML("beforeend", `<span class="tp-n" style="left:${780 - k * 100 + 8}px">${k * 10}</span>`);
+      const W = 780, tl = gsap.timeline({ paused: true });
+      const R = { v: 0 }, read = document.getElementById("tp-read");
+      const paint = () => { read.textContent = Math.round(R.v / 10) * 10 + " mm"; gsap.set(read, { x: 170 + R.v * W / 1000 - read.offsetWidth / 2 }); };
+      tl.fromTo("#tp-grid", { opacity: 0.7, scale: 1.06 }, { opacity: 1, scale: 1, duration: 1.2, ease: "power2.out" }, 0);
+      tl.fromTo("#tp-case", { x: -90, rotation: -20 }, { x: 0, rotation: 0, duration: 0.6, ease: "expo.out" }, 0.1);
+      // the pull: the tape slides out of the case, the reading runs with the hook
+      tl.fromTo("#tp-strip", { x: -W }, { x: 0, duration: 1.5, ease: "power3.inOut" }, 0.55);
+      tl.fromTo(R, { v: 0 }, { v: 1000, duration: 1.5, ease: "power3.inOut", onUpdate: paint }, 0.55);
+      tl.fromTo("#tp-read", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.25 }, 0.7);
+      tl.to("#tp-read", { scale: 1.12, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out" }, 2.05);
+      // who measured it
+      tl.fromTo("#tp-kick", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.4, ease: "power3.out" }, 1.6);
+      tl.fromTo("#tp-title span", { opacity: 0, y: 30, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out", stagger: 0.16 }, 2.1);
+      tl.fromTo("#tp-sub", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.4 }, 2.75);
+      // the words leave, the tape snaps back into the case and the case rolls away
+      tl.to(["#tp-kick", "#tp-title", "#tp-sub"], { opacity: 0, y: -30, filter: "blur(10px)", duration: 0.35, ease: "power2.in", stagger: 0.05 }, 4.35);
+      tl.to("#tp-read", { opacity: 0, duration: 0.15 }, 4.7);
+      tl.to("#tp-strip", { x: -W, duration: 0.42, ease: "power4.in" }, 4.75);
+      tl.to("#tp-case", { x: -300, rotation: -120, duration: 0.45, ease: "power3.in" }, 5.12);
+      paint();
+      window.__timelines["tape"] = tl;
+    })();
+  </script>
+</template>

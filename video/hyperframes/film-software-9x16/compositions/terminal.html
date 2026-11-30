@@ -1,0 +1,91 @@
+<template>
+  <style>
+    @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jbmono.woff2") format("woff2"); font-weight: 100 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0c0f; font-family: "Inter"; color: #e8eaed; }
+    .cd-dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(200,241,105,0.16) 1.6px, transparent 1.8px); background-size: 36px 36px; }
+    .cd-vig { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 70% at 50% 50%, rgba(11,12,15,0) 30%, rgba(11,12,15,0.95) 100%); }
+    #tm-glow { position: absolute; left: 460px; top: 250px; width: 1000px; height: 600px; background: radial-gradient(closest-side, rgba(200,241,105,0.18), rgba(200,241,105,0) 70%); filter: blur(30px); }
+    #tm-win { position: absolute; left: 380px; top: 250px; width: 1160px; height: 580px; border-radius: 20px; background: #101318; border: 1.5px solid #262b33; box-shadow: 0 40px 120px rgba(0,0,0,0.6); overflow: hidden; }
+    #tm-bar { position: absolute; left: 0; top: 0; right: 0; height: 52px; background: #161a20; border-bottom: 1.5px solid #222730; }
+    .tm-d { position: absolute; top: 19px; width: 14px; height: 14px; border-radius: 50%; }
+    #tm-tt { position: absolute; left: 0; right: 0; top: 14px; text-align: center; font-family: "JetBrains Mono"; font-size: 19px; color: #7d8590; }
+    #tm-body { position: absolute; left: 44px; top: 90px; right: 44px; font-family: "JetBrains Mono"; font-size: 34px; line-height: 1.6; font-weight: 500; }
+    .tm-l { white-space: pre; height: 54px; }
+    .tm-p { color: #c8f169; }
+    .tm-o { color: #9da5b0; }
+    .tm-k { color: #7cc6ff; } .tm-s { color: #f0a77a; } .tm-pu { color: #7d8590; }
+    .tm-l i { font-style: normal; }
+    #tm-car { position: absolute; left: 0; top: 0; width: 18px; height: 40px; background: #c8f169; }
+    #tm-big { position: absolute; left: 0; width: 1920px; top: 420px; text-align: center; font-size: 150px; font-weight: 800; letter-spacing: -0.045em; white-space: nowrap; }
+    #tm-big span { display: inline-block; }
+    #tm-big .lm { color: #c8f169; }
+    #tm-bc { display: inline-block; width: 22px; height: 130px; background: #c8f169; margin-left: 14px; vertical-align: -14px; }
+  </style>
+  <style>/* 9:16 layout */
+    #tm-glow { left: 40px; top: 560px; width: 1000px; height: 700px; }
+    #tm-win { left: 80px; top: 520px; width: 920px; height: 600px; }
+    #tm-body { left: 36px; top: 84px; right: 30px; font-size: 28px; line-height: 1.6; }
+    .tm-l { height: auto; min-height: 44.8px; }
+    #tm-car { width: 15px; height: 32px; }
+    #tm-big { width: 1080px; top: 640px; font-size: 150px; line-height: 1.0; white-space: normal; }
+    #tm-bc { height: 120px; }
+  </style>
+  <div id="root" data-composition-id="terminal" data-width="1080" data-height="1920">
+    <div id="tm-stage" class="clip" data-start="0" data-duration="5.5" data-track-index="0" style="position:absolute;inset:0">
+      <div class="cd-dots" id="tm-dots"></div><div class="cd-vig"></div>
+      <div id="tm-glow"></div>
+      <div id="tm-win">
+        <div id="tm-bar"><span class="tm-d" style="left:22px;background:#3a3f47"></span><span class="tm-d" style="left:46px;background:#3a3f47"></span><span class="tm-d" style="left:70px;background:#3a3f47"></span>
+          <div id="tm-tt">john@portfolio: ~</div></div>
+        <div id="tm-body">
+          <div class="tm-l" id="tm-l0"><span class="tm-p">~ ❯ </span><span class="ty">whoami</span></div>
+          <div class="tm-l tm-o" id="tm-l1">John Godwin Oamien</div>
+          <div class="tm-l" id="tm-l2"><span class="tm-p">~ ❯ </span><span class="ty">cat role.json</span></div>
+          <div class="tm-l" id="tm-l3"><span class="tm-pu">{ </span><span class="tm-k">"role"</span><span class="tm-pu">: </span><span class="tm-s">"software developer"</span><span class="tm-pu">,</span></div>
+          <div class="tm-l" id="tm-l4"><span class="tm-pu">  </span><span class="tm-k">"stack"</span><span class="tm-pu">: [</span><span class="tm-s">"React"</span><span class="tm-pu">, </span><span class="tm-s">"TypeScript"</span><span class="tm-pu">,
+            </span><span class="tm-s">"Node.js"</span><span class="tm-pu">, </span><span class="tm-s">"MongoDB"</span><span class="tm-pu">] }</span></div>
+        </div>
+        <div id="tm-car"></div>
+      </div>
+      <div id="tm-big"><span>Software</span><br><span class="lm">developer</span><span id="tm-bc"></span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // typed commands: split into characters; the caret follows each one
+      document.querySelectorAll("#tm-body .ty").forEach((e) => (e.innerHTML = [...e.textContent].map((c) => `<i>${c}</i>`).join("")));
+      const build = () => {
+        const win = document.getElementById("tm-win").getBoundingClientRect();
+        // x from the glyph's measured right edge; y from the line's slot (line-height 1.6 x 34 px from the body's top at 90 px)
+        const pos = (el) => { const r = el.getBoundingClientRect(), line = el.closest(".tm-l"); const k = [...line.parentNode.children].indexOf(line);
+          return { x: r.right - win.left + 2, y: 84 + k * 44.8 + 6 }; };
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#tm-dots", { opacity: 0.6 }, { opacity: 1, duration: 1.0 }, 0);
+        tl.fromTo("#tm-win", { opacity: 1, y: 0, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "expo.out" }, 0.1);
+        tl.fromTo("#tm-glow", { opacity: 0 }, { opacity: 1, duration: 0.8 }, 0.2);
+        tl.set(["#tm-l1", "#tm-l2", "#tm-l3", "#tm-l4"], { opacity: 0 }, 0);
+        const typeLine = (line, t, step) => {
+          const p = line.querySelector(".tm-p"), ch = [...line.querySelectorAll(".ty i")];
+          tl.set(line, { opacity: 1 }, t - 0.2);
+          tl.set("#tm-car", pos(p), t - 0.2);
+          ch.forEach((c, i) => { tl.fromTo(c, { opacity: 0 }, { opacity: 1, duration: 0.01 }, t + i * step); tl.set("#tm-car", pos(c), t + i * step); });
+          return t + ch.length * step;
+        };
+        const l0 = document.getElementById("tm-l0"), l2 = document.getElementById("tm-l2");
+        tl.set("#tm-car", pos(l0.querySelector(".tm-p")), 0);   // the caret waits at the prompt from frame 0
+        let t = typeLine(l0, 0.7, 0.07);
+        tl.set("#tm-l1", { opacity: 1 }, t + 0.2);
+        t = typeLine(l2, t + 0.55, 0.055);
+        tl.fromTo(["#tm-l3", "#tm-l4"], { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.18, stagger: 0.12 }, t + 0.2);
+        tl.set("#tm-car", { opacity: 0 }, t + 0.2);
+        // the answer comes out of the terminal as the title
+        tl.to("#tm-win", { opacity: 0.18, scale: 0.94, filter: "blur(6px)", duration: 0.45, ease: "power2.inOut" }, 3.45);
+        tl.fromTo("#tm-big span", { opacity: 0, y: 40, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power3.out", stagger: 0.12 }, 3.55);
+        tl.fromTo("#tm-bc", { opacity: 0 }, { opacity: 1, duration: 0.01, repeat: 3, yoyo: true, repeatDelay: 0.25 }, 3.9);
+        tl.to(["#tm-big", "#tm-win", "#tm-glow"], { opacity: 0, y: -40, filter: "blur(12px)", duration: 0.4, ease: "power2.in" }, 5.05);
+        window.__timelines["terminal"] = tl;
+      };
+      document.fonts.ready.then(build);
+    })();
+  </script>
+</template>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0c0f; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+    </style>
+  </head>
+  <body>
+    <!-- General portfolio film, 36 s: a message bar, a word that rearranges, a curved screen of the work,
+         a notification into the site, a weighing bar, and the link sent. Facts: src/data/*.ts. -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="37.65" data-width="1080" data-height="1920" data-motion-blur="on">
+      <div id="hi" data-composition-id="hi" data-composition-src="compositions/hi.html" data-start="0" data-duration="7.95" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="wave" data-composition-id="wave" data-composition-src="compositions/wave.html" data-start="7.95" data-duration="3.3" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="screen" data-composition-id="screen" data-composition-src="compositions/screen.html" data-start="11.25" data-duration="9" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="notify" data-composition-id="notify" data-composition-src="compositions/notify.html" data-start="18.25" data-duration="2.6" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:5"></div>
+      <div id="eng" data-composition-id="eng" data-composition-src="compositions/eng.html" data-start="20.85" data-duration="9" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="end" data-composition-id="end" data-composition-src="compositions/end.html" data-start="29.85" data-duration="7.8" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <audio id="sound-design" class="clip" src="assets/audio/score.wav" data-start="0" data-duration="37.65" data-track-index="3" data-volume="1"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

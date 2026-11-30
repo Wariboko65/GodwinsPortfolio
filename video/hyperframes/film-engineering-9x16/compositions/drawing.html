@@ -1,0 +1,114 @@
+<template>
+  <style>
+    @font-face { font-family: "Newsreader"; src: url("assets/fonts/newsreader.woff2") format("woff2"); font-weight: 200 800; }
+    @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jbmono.woff2") format("woff2"); font-weight: 100 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #10283a; font-family: "Inter"; color: #eef4f6; }
+    .bp-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(207,227,238,0.13) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(207,227,238,0.13) 1.5px, transparent 1.5px),
+      linear-gradient(rgba(207,227,238,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(207,227,238,0.05) 1px, transparent 1px);
+      background-size: 200px 200px, 200px 200px, 40px 40px, 40px 40px; }
+    .bp-vig { position: absolute; inset: 0; background: radial-gradient(ellipse 75% 75% at 50% 50%, rgba(16,40,58,0) 40%, rgba(6,16,24,0.6) 100%); }
+    #dr-cam { position: absolute; inset: 0; transform-origin: 730px 600px; }
+    #dr-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+    #dr-svg .ln { stroke: #dbe9f0; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    #dr-svg .thin { stroke: #9cb9c8; stroke-width: 2; fill: none; }
+    #dr-svg .dim { stroke: #e98a55; stroke-width: 2; fill: none; }
+    #dr-svg .lead { stroke: #cfe3ee; stroke-width: 2; fill: none; stroke-dasharray: 6 6; }
+    .dr-dl { position: absolute; font-family: "JetBrains Mono"; font-size: 26px; font-weight: 700; color: #e98a55; white-space: nowrap; }
+    #dr-nts { position: absolute; left: 400px; top: 160px; font-family: "JetBrains Mono"; font-size: 20px; font-weight: 600; letter-spacing: 0.12em; color: #8fb0c0; }
+    #dr-k { position: absolute; left: 1250px; top: 92px; font-family: "JetBrains Mono"; font-size: 24px; font-weight: 600; letter-spacing: 0.1em; color: #e98a55; white-space: nowrap; }
+    #dr-t { position: absolute; left: 1244px; top: 124px; font-family: "Newsreader"; font-size: 92px; font-weight: 500; letter-spacing: -0.02em; white-space: nowrap; }
+    #dr-s { position: absolute; left: 1250px; top: 238px; width: 560px; font-family: "Newsreader"; font-style: italic; font-size: 36px; line-height: 1.25; color: #cfe3ee; }
+    .dr-c { position: absolute; width: 210px; height: 210px; margin: -105px 0 0 -105px; border-radius: 50%; overflow: hidden; border: 4px solid #eef4f6; box-shadow: 0 20px 50px rgba(0,0,0,0.45); }
+    .dr-c img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .dr-cap { position: absolute; width: 360px; margin-left: -180px; text-align: center; font-family: "JetBrains Mono"; font-size: 21px; font-weight: 600; color: #eef4f6; line-height: 1.3; }
+    #dr-lamp { position: absolute; left: 823px; top: 80px; width: 180px; height: 180px; border-radius: 50%; background: radial-gradient(circle, rgba(255,246,214,0.95), rgba(255,236,170,0.35) 35%, rgba(255,236,170,0) 70%); }
+    #dr-dark { position: absolute; inset: 0; background: #05080c; opacity: 0; }
+  </style>
+  <style>/* 9:16 layout */
+    #dr-k { left: 120px; top: 300px; }
+    #dr-t { left: 114px; top: 336px; font-size: 96px; }
+    #dr-s { left: 120px; top: 456px; width: 840px; font-size: 34px; }
+    #dr-lamp { left: 597px; top: 478px; }
+  </style>
+  <div id="root" data-composition-id="drawing" data-width="1080" data-height="1920">
+    <div id="dr-stage" class="clip" data-start="0" data-duration="9" data-track-index="0" style="position:absolute;inset:0">
+      <div class="bp-grid"></div><div class="bp-vig"></div>
+      <div id="dr-fit" style="position:absolute;inset:0;transform:translate(-44px,432px) scale(0.8);transform-origin:0 0">
+      <div id="dr-cam">
+        <svg id="dr-svg" viewBox="0 0 1920 1080">
+          <!-- ground and hatching -->
+          <path class="ln d0" d="M380 700 H662 M798 700 H1080" pathLength="1"/>
+          <g id="dr-hatch" class="thin"></g>
+          <!-- plinth, reinforcement cage, earthing -->
+          <path class="ln d1" d="M662 680 H798 V980 H662 Z" pathLength="1"/>
+          <path class="thin d2" d="M677 700 H783 V965 H677 Z M677 740 H783 M677 780 H783 M677 820 H783 M677 860 H783 M677 900 H783 M677 940 H783" pathLength="1"/>
+          <path class="ln d3" d="M640 720 V1040" pathLength="1"/>
+          <path class="d3" d="M724 690 C700 696 660 700 640 720" stroke="#7cc6b8" stroke-width="3" fill="none" pathLength="1"/>
+          <!-- pole, flange, arm, lamp with its panel -->
+          <path class="ln d4" d="M700 680 H760 M718 680 V205 M742 680 V205 M718 205 H742" pathLength="1"/>
+          <path class="ln d5" d="M730 210 C770 190 820 192 845 198" pathLength="1"/>
+          <path class="ln d5" d="M840 192 H960 V212 H840 Z" pathLength="1"/>
+          <path class="thin d5" d="M846 180 H954 V191 H846 Z M864 180 V191 M882 180 V191 M900 180 V191 M918 180 V191 M936 180 V191" pathLength="1"/>
+          <!-- dimensions -->
+          <path class="dim d6" d="M662 985 V1022 M798 985 V1022 M668 1010 H792 M668 1010 l10 -6 M668 1010 l10 6 M792 1010 l-10 -6 M792 1010 l-10 6" pathLength="1"/>
+          <path class="dim d6" d="M803 680 H845 M803 980 H845 M832 686 V974 M832 686 l-6 10 M832 686 l6 10 M832 974 l-6 -10 M832 974 l6 -10" pathLength="1"/>
+          <!-- leaders to the callouts -->
+          <path class="lead l0" d="M742 430 L1028 430" pathLength="1"/>
+          <path class="lead l1" d="M798 760 L1028 790" pathLength="1"/>
+          <path class="lead l2" d="M677 800 L432 520" pathLength="1"/>
+          <path class="lead l3" d="M640 960 L432 880" pathLength="1"/>
+        </svg>
+        <div class="dr-dl" id="dr-d450" style="left:700px;top:1022px">450</div>
+        <div class="dr-dl" id="dr-d1000" style="left:852px;top:812px">1000</div>
+        <div id="dr-nts">ELEVATION · NTS · MM</div>
+        <div class="dr-c" id="dr-c0" style="left:1133px;top:430px"><img src="assets/img/pole-measurement.jpg" alt=""></div>
+        <div class="dr-cap" id="dr-p0" style="left:1133px;top:548px">Pole dimensions</div>
+        <div class="dr-c" id="dr-c1" style="left:1133px;top:800px"><img src="assets/img/plinth-measurement.jpg" alt=""></div>
+        <div class="dr-cap" id="dr-p1" style="left:1133px;top:918px">Plinth 450 × 450 × 1000</div>
+        <div class="dr-c" id="dr-c2" style="left:327px;top:480px"><img src="assets/img/plinth-reinforcement.jpg" alt=""></div>
+        <div class="dr-cap" id="dr-p2" style="left:327px;top:598px">Reinforcement cages</div>
+        <div class="dr-c" id="dr-c3" style="left:327px;top:860px"><img src="assets/img/earthing-installation.jpg" alt=""></div>
+        <div class="dr-cap" id="dr-p3" style="left:327px;top:978px">Earthing rod &amp; copper wire</div>
+      </div>
+      </div>
+      <div id="dr-k">NDDC · SIWES · JUL – DEC 2025</div>
+      <div id="dr-t">Field inspection</div>
+      <div id="dr-s">100 W all-in-one solar street lights, checked from the plinth up</div>
+      <div id="dr-dark"></div>
+      <div id="dr-lamp"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const hatch = document.getElementById("dr-hatch");
+      let d = "";
+      for (let x = 388; x < 1080; x += 18) if (x < 650 || x > 806) d += `M${x} 702 l-12 14 `;
+      hatch.innerHTML = `<path d="${d}" pathLength="1" class="thin d0h"/>`;
+      const tl = gsap.timeline({ paused: true });
+      const draw = (sel, t, dur = 0.6) => tl.fromTo(sel, { strokeDasharray: "1 1", strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: dur, ease: "power2.inOut", stagger: 0.08 }, t);
+      // the drawing draws itself: ground, plinth, cage, earthing, pole, lamp, dimensions
+      draw("#dr-svg .d0", 0.05, 0.7); draw(".d0h", 0.3, 0.6);
+      draw("#dr-svg .d1", 0.45); draw("#dr-svg .d2", 0.8, 0.7); draw("#dr-svg .d3", 1.05, 0.5);
+      draw("#dr-svg .d4", 0.6, 0.9); draw("#dr-svg .d5", 1.25, 0.5);
+      draw("#dr-svg .d6", 1.75, 0.45);
+      tl.fromTo(["#dr-d450", "#dr-d1000"], { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.1 }, 2.05);
+      tl.fromTo("#dr-nts", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.9);
+      tl.fromTo("#dr-cam", { scale: 1.12, x: 40 }, { scale: 1, x: 0, duration: 3.0, ease: "power2.out" }, 0);
+      // the title block
+      tl.fromTo("#dr-k", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 0.4);
+      tl.fromTo("#dr-t", { opacity: 0, y: 24, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power3.out" }, 0.55);
+      tl.fromTo("#dr-s", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.45 }, 0.85);
+      // what was checked: each leader draws out to a photo from the site
+      [2.6, 3.35, 4.1, 4.85].forEach((t, i) => {
+        draw(`#dr-svg .l${i}`, t, 0.4);
+        tl.fromTo(`#dr-c${i}`, { scale: 0, rotation: -12 }, { scale: 1, rotation: 0, duration: 0.5, ease: "back.out(1.6)" }, t + 0.3);
+        tl.fromTo(`#dr-p${i}`, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, t + 0.45);
+      });
+      // night falls on the drawing and its lamp comes on
+      tl.to("#dr-cam", { scale: 1.08, duration: 2.6, ease: "sine.inOut" }, 6.0);
+      tl.to("#dr-dark", { opacity: 0.82, duration: 1.0, ease: "power2.inOut" }, 7.4);
+      tl.fromTo("#dr-lamp", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1.4, duration: 0.5, ease: "power2.out" }, 8.1);
+      window.__timelines["drawing"] = tl;
+    })();
+  </script>
+</template>

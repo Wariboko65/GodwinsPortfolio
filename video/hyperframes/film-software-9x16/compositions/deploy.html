@@ -1,0 +1,83 @@
+<template>
+  <style>
+    @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jbmono.woff2") format("woff2"); font-weight: 100 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0c0f; font-family: "Inter"; color: #e8eaed; }
+    .cd-dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(200,241,105,0.16) 1.6px, transparent 1.8px); background-size: 36px 36px; }
+    .cd-vig { position: absolute; inset: 0; background: radial-gradient(ellipse 75% 75% at 50% 50%, rgba(11,12,15,0) 35%, rgba(11,12,15,0.92) 100%); }
+    .dp-win { position: absolute; border-radius: 20px; background: #101318; border: 1.5px solid #262b33; box-shadow: 0 40px 120px rgba(0,0,0,0.6); overflow: hidden; }
+    .dp-bar { position: absolute; left: 0; top: 0; right: 0; height: 52px; background: #161a20; border-bottom: 1.5px solid #222730; }
+    .dp-d { position: absolute; top: 19px; width: 14px; height: 14px; border-radius: 50%; background: #3a3f47; }
+    #dp-term { left: 150px; top: 250px; width: 860px; height: 560px; }
+    #dp-tb { position: absolute; left: 40px; top: 86px; right: 40px; font-family: "JetBrains Mono"; font-size: 29px; line-height: 52px; font-weight: 500; }
+    .dp-l { white-space: pre; }
+    .dp-l i { font-style: normal; }
+    .dp-p { color: #c8f169; } .dp-o { color: #9da5b0; } .dp-ok { color: #c8f169; } .dp-u { color: #e8eaed; text-decoration: underline; text-decoration-color: #c8f169; text-underline-offset: 6px; }
+    #dp-prog { display: inline-block; width: 300px; height: 14px; border-radius: 7px; background: #222730; vertical-align: 2px; margin-left: 14px; overflow: hidden; position: relative; }
+    #dp-pf { position: absolute; inset: 0; background: #c8f169; transform-origin: 0 50%; }
+    #dp-br { left: 900px; top: 170px; width: 900px; height: 740px; background: #0e1014; }
+    #dp-url { position: absolute; left: 112px; top: 10px; right: 24px; height: 32px; border-radius: 16px; background: #0b0c0f; font-family: "JetBrains Mono"; font-size: 18px; line-height: 32px; padding-left: 18px; color: #9da5b0; white-space: nowrap; }
+    #dp-url b { color: #c8f169; font-weight: 600; }
+    #dp-pg { position: absolute; left: 0; right: 0; top: 52px; bottom: 0; }
+    #dp-pk { position: absolute; left: 70px; top: 120px; font-family: "JetBrains Mono"; font-size: 24px; font-weight: 600; letter-spacing: 0.1em; color: #c8f169; }
+    #dp-nm { position: absolute; left: 66px; top: 160px; font-size: 92px; font-weight: 800; letter-spacing: -0.045em; line-height: 0.98; }
+    #dp-q { position: absolute; left: 70px; top: 390px; font-size: 38px; color: #9da5b0; }
+    #dp-q b { color: #e8eaed; font-weight: 700; }
+    #dp-btn { position: absolute; left: 70px; top: 480px; padding: 0 40px; height: 84px; line-height: 84px; border-radius: 42px; background: #c8f169; color: #0b0c0f; font-size: 30px; font-weight: 800; }
+    #dp-glow { position: absolute; left: 860px; top: 180px; width: 1000px; height: 760px; background: radial-gradient(closest-side, rgba(200,241,105,0.2), rgba(200,241,105,0) 70%); filter: blur(30px); }
+  </style>
+  <style>/* 9:16 layout */
+    #dp-term { left: 90px; top: 330px; width: 900px; height: 470px; }
+    #dp-tb { left: 34px; top: 80px; font-size: 27px; line-height: 50px; }
+    #dp-br { left: 90px; top: 560px; width: 900px; height: 680px; }
+    #dp-glow { left: 40px; top: 560px; width: 1000px; height: 760px; }
+  </style>
+  <div id="root" data-composition-id="deploy" data-width="1080" data-height="1920">
+    <div id="dp-stage" class="clip" data-start="0" data-duration="7.5" data-track-index="0" style="position:absolute;inset:0">
+      <div class="cd-dots"></div><div class="cd-vig"></div>
+      <div id="dp-glow"></div>
+      <div class="dp-win" id="dp-term"><div class="dp-bar"><span class="dp-d" style="left:22px"></span><span class="dp-d" style="left:46px"></span><span class="dp-d" style="left:70px"></span></div>
+        <div id="dp-tb">
+          <div class="dp-l" id="dp-l0"><span class="dp-p">~ ❯ </span><span class="ty">git push</span></div>
+          <div class="dp-l dp-o" id="dp-l1">building<span id="dp-prog"><span id="dp-pf"></span></span></div>
+          <div class="dp-l" id="dp-l2"><span class="dp-ok">✓</span><span class="dp-o"> build complete</span></div>
+          <div class="dp-l" id="dp-l3"><span class="dp-ok">✓</span><span class="dp-o"> deployed</span></div>
+          <div class="dp-l" id="dp-l4"><span class="dp-o">live → </span><span class="dp-u">…/software</span></div>
+        </div>
+      </div>
+      <div class="dp-win" id="dp-br"><div class="dp-bar"><span class="dp-d" style="left:22px"></span><span class="dp-d" style="left:46px"></span><span class="dp-d" style="left:70px"></span>
+          <div id="dp-url">godwins-portfolio.vercel.app<b>/software</b></div></div>
+        <div id="dp-pg">
+          <div id="dp-pk">SOFTWARE DEVELOPER</div>
+          <div id="dp-nm">John Godwin<br>Oamien</div>
+          <div id="dp-q">Got a project in mind? <b>Let's build it.</b></div>
+          <div id="dp-btn">Get in touch</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const ty = document.querySelector("#dp-l0 .ty");
+      ty.innerHTML = [...ty.textContent].map((c) => `<i>${c}</i>`).join("");
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#dp-term", { opacity: 0, y: 40, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "expo.out" }, 0.1);
+      tl.set(["#dp-l1", "#dp-l2", "#dp-l3", "#dp-l4"], { opacity: 0 }, 0);
+      gsap.utils.toArray("#dp-l0 .ty i").forEach((c, i) => tl.fromTo(c, { opacity: 0 }, { opacity: 1, duration: 0.01 }, 0.55 + i * 0.065));
+      // the push builds and ships
+      tl.set("#dp-l1", { opacity: 1 }, 1.2);
+      tl.fromTo("#dp-pf", { scaleX: 0 }, { scaleX: 1, duration: 1.0, ease: "power2.inOut" }, 1.25);
+      tl.fromTo("#dp-l2", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.18 }, 2.3);
+      tl.fromTo("#dp-l3", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.18 }, 2.5);
+      tl.fromTo("#dp-l4", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.18 }, 2.75);
+      // and the live page opens beside it
+      tl.to("#dp-term", { x: -40, opacity: 0.35, scale: 0.94, filter: "blur(3px)", duration: 0.6, ease: "power2.inOut" }, 3.0);
+      tl.fromTo("#dp-br", { opacity: 0, scale: 0.7, x: -160, y: 120, transformOrigin: "0% 100%" }, { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.7, ease: "expo.out" }, 3.0);
+      tl.fromTo("#dp-glow", { opacity: 0 }, { opacity: 1, duration: 0.8 }, 3.1);
+      tl.fromTo("#dp-pk", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 3.45);
+      tl.fromTo("#dp-nm", { opacity: 0, y: 30, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power3.out" }, 3.55);
+      tl.fromTo("#dp-q", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 3.95);
+      tl.fromTo("#dp-btn", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)" }, 4.25);
+      window.__timelines["deploy"] = tl;
+    })();
+  </script>
+</template>

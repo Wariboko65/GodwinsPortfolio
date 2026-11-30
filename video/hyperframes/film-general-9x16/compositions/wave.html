@@ -1,0 +1,52 @@
+<template>
+  <style>
+    @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jbmono.woff2") format("woff2"); font-weight: 100 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0c0f; font-family: "Inter"; color: #f2f2ee; }
+    #wv-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #wv-title { position: absolute; left: 0; width: 1920px; top: 470px; text-align: center; font-size: 120px; font-weight: 700; letter-spacing: -0.04em; }
+    #wv-title span { display: inline-block; }
+    #wv-sub { position: absolute; left: 0; width: 1920px; top: 630px; text-align: center; font-family: "JetBrains Mono"; font-size: 30px; font-weight: 600; letter-spacing: 0.08em; color: #9ea3ab; }
+  </style>
+  <style>/* 9:16 layout */
+    #wv-svg { width: 1080px; height: 1920px; }
+    #wv-title { width: 1080px; top: 860px; font-size: 140px; }
+    #wv-sub { width: 1080px; top: 1050px; font-size: 32px; }
+  </style>
+  <div id="root" data-composition-id="wave" data-width="1080" data-height="1920">
+    <div id="wv-stage" class="clip" data-start="0" data-duration="3.3" data-track-index="0" style="position:absolute;inset:0">
+      <svg id="wv-svg" viewBox="0 0 1080 1920">
+        <defs><linearGradient id="wv-g" x1="0" x2="1"><stop offset="0" stop-color="#c8f169" stop-opacity="0"/><stop offset="0.25" stop-color="#c8f169"/><stop offset="0.75" stop-color="#e98a55"/><stop offset="1" stop-color="#e98a55" stop-opacity="0"/></linearGradient></defs>
+        <path class="wv" id="wv-0" d="" stroke="url(#wv-g)" stroke-width="70" fill="none" opacity="0.18" style="filter:blur(28px)"/>
+        <path class="wv" id="wv-1" d="" stroke="url(#wv-g)" stroke-width="18" fill="none" opacity="0.55" style="filter:blur(7px)"/>
+        <path class="wv" id="wv-2" d="" stroke="url(#wv-g)" stroke-width="4" fill="none"/>
+      </svg>
+      <div id="wv-title"><span>Port</span><span>folio</span></div>
+      <div id="wv-sub">/SOFTWARE · /ENGINEERING</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // the glowing line is a pure function of its proxy (phase, amplitude, thickness), redrawn on update
+      const P = { ph: 0, amp: 70, thick: 1 };
+      const paths = [0, 1, 2].map((i) => document.getElementById("wv-" + i));
+      const draw = () => {
+        let d = "";
+        for (let x = -20; x <= 1100; x += 12) {
+          const y = 960 + P.amp * Math.sin(x / 200 + P.ph) * Math.sin(x / 1080 * Math.PI) + 0.35 * P.amp * Math.sin(x / 97 - P.ph * 1.7);
+          d += (x < 0 ? "M" : "L") + x.toFixed(0) + " " + y.toFixed(1);
+        }
+        paths.forEach((p, i) => { p.setAttribute("d", d); p.setAttribute("stroke-width", [70, 18, 4][i] * P.thick); });
+      };
+      draw();
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(P, { ph: 0 }, { ph: 4.2, duration: 3.3, ease: "none", onUpdate: draw }, 0);
+      tl.fromTo("#wv-svg", { opacity: 0, scaleX: 0.3 }, { opacity: 1, scaleX: 1, duration: 0.7, ease: "power3.out", transformOrigin: "50% 50%" }, 0.0);
+      tl.fromTo("#wv-title span", { opacity: 0, filter: "blur(14px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.45, ease: "power3.out", stagger: 0.12 }, 0.35);
+      tl.fromTo("#wv-sub", { opacity: 0, scaleX: 1.25, filter: "blur(6px)" }, { opacity: 1, scaleX: 1, filter: "blur(0px)", duration: 0.6, ease: "power3.out" }, 0.75);
+      // the words leave and the line calms to a flat bright band: the screen opens out of it next
+      tl.to(["#wv-title", "#wv-sub"], { opacity: 0, filter: "blur(12px)", duration: 0.35, ease: "power2.in" }, 2.3);
+      tl.to(P, { amp: 0, thick: 2.2, duration: 0.8, ease: "power2.inOut", onUpdate: draw }, 2.45);
+      window.__timelines["wave"] = tl;
+    })();
+  </script>
+</template>

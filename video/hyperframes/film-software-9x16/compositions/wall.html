@@ -1,0 +1,58 @@
+<template>
+  <style>
+    @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jbmono.woff2") format("woff2"); font-weight: 100 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0c0f; font-family: "Inter"; color: #e8eaed; }
+    .cd-dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(200,241,105,0.16) 1.6px, transparent 1.8px); background-size: 36px 36px; }
+    #wl-view { position: absolute; inset: 0; perspective: 1800px; perspective-origin: 960px 420px; }
+    #wl-plane { position: absolute; left: 960px; top: 560px; width: 2616px; height: 1256px; margin: -628px 0 0 -1308px; transform-style: preserve-3d; }
+    .wl-w { position: absolute; width: 400px; height: 278px; border-radius: 14px; overflow: hidden; background: #161a20; border: 1.5px solid #2a3038; box-shadow: 0 26px 60px rgba(0,0,0,0.55); }
+    .wl-w b { position: absolute; left: 0; right: 0; top: 0; height: 28px; background: #1b2027; }
+    .wl-w b::before { content: ""; position: absolute; left: 12px; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: #3a3f47; box-shadow: 14px 0 #3a3f47, 28px 0 #3a3f47; }
+    .wl-w img { position: absolute; left: 0; top: 28px; width: 400px; height: 250px; object-fit: cover; object-position: top; }
+    #wl-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,12,15,0.85) 0%, rgba(11,12,15,0) 30%, rgba(11,12,15,0) 62%, rgba(11,12,15,0.95) 100%); }
+    #wl-lab { position: absolute; left: 0; width: 1920px; top: 900px; text-align: center; font-size: 44px; font-weight: 700; letter-spacing: -0.02em; }
+    #wl-lab b { color: #c8f169; }
+    #wl-sub { position: absolute; left: 0; width: 1920px; top: 966px; text-align: center; font-family: "JetBrains Mono"; font-size: 24px; font-weight: 600; letter-spacing: 0.08em; color: #7d8590; }
+  </style>
+  <style>/* 9:16 layout */
+    #wl-view { perspective-origin: 540px 760px; }
+    #wl-plane { left: 540px; top: 860px; width: 1744px; height: 1884px; margin: -942px 0 0 -872px; }
+    #wl-lab { left: 120px; width: 840px; top: 1080px; font-size: 48px; line-height: 1.2; }
+    #wl-sub { width: 1080px; top: 1215px; font-size: 22px; }
+  </style>
+  <style>/* 9:16 layout */
+    #wl-shade { background: linear-gradient(180deg, rgba(11,12,15,0.85) 0%, rgba(11,12,15,0) 22%, rgba(11,12,15,0) 48%, rgba(11,12,15,0.94) 58%, rgba(11,12,15,0.94) 70%, rgba(11,12,15,0.6) 100%); }
+  </style>
+  <div id="root" data-composition-id="wall" data-width="1080" data-height="1920">
+    <div id="wl-stage" class="clip" data-start="0" data-duration="5" data-track-index="0" style="position:absolute;inset:0">
+      <div class="cd-dots"></div>
+      <div id="wl-view"><div id="wl-plane"></div></div>
+      <div id="wl-shade"></div>
+      <div id="wl-lab"><b>16 builds</b> · Frontend Mentor &amp; Vortex Horizon</div>
+      <div id="wl-sub">HTML · CSS · SASS · JAVASCRIPT · REACT</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const IMG = ["vortex-hero", "huddle", "fylo-storage", "extensions-manager", "multi-step-form", "calculator", "nft-preview", "order-summary",
+                   "testimonials-grid", "conference-ticket", "advice-generator", "chat-illustration", "clipboard", "newsletter", "three-column", "vortex-gallery"];
+      const plane = document.getElementById("wl-plane"), C = 4, R = 6, els = [];
+      for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
+        const k = (r * C + c + r * 3) % IMG.length, x = c * 436, y = r * 314;
+        plane.insertAdjacentHTML("beforeend", `<div class="wl-w" style="left:${x}px;top:${y}px"><b></b><img src="assets/img/${IMG[k]}.jpg" alt=""></div>`);
+        els.push([plane.lastElementChild, Math.hypot(c - 1.5, r - 2.5)]);
+      }
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#wl-plane", { rotationX: 34, rotationZ: -12, y: 160, z: -200 }, { rotationX: 30, rotationZ: -9, y: -120, z: 0, duration: 4.35, ease: "power1.inOut" }, 0);
+      // windows open from the centre outward, like tabs popping up
+      els.forEach(([e, d]) => tl.fromTo(e, { opacity: 0, z: -260, scale: 0.8 }, { opacity: 1, z: 0, scale: 1, duration: 0.6, ease: "expo.out" }, 0.1 + d * 0.16));
+      tl.fromTo("#wl-lab", { opacity: 0, y: 20, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "power3.out" }, 1.1);
+      tl.fromTo("#wl-sub", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.4);
+      // the wall tips away into the dark
+      tl.to(["#wl-lab", "#wl-sub"], { opacity: 0, filter: "blur(8px)", duration: 0.3, ease: "power2.in" }, 4.0);
+      tl.to("#wl-view", { opacity: 0, duration: 0.55, ease: "power2.in" }, 4.4);
+      tl.to("#wl-plane", { rotationX: 58, duration: 0.6, ease: "power2.in" }, 4.35);
+      window.__timelines["wall"] = tl;
+    })();
+  </script>
+</template>

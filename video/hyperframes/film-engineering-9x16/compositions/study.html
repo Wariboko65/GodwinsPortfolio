@@ -1,0 +1,98 @@
+<template>
+  <style>
+    @font-face { font-family: "Newsreader"; src: url("assets/fonts/newsreader.woff2") format("woff2"); font-weight: 200 800; }
+    @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jbmono.woff2") format("woff2"); font-weight: 100 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #edf2f1; font-family: "Inter"; color: #10283a; }
+    #st-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(16,40,58,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(16,40,58,0.07) 1px, transparent 1px); background-size: 40px 40px; }
+    #st-k { position: absolute; left: 150px; top: 170px; font-family: "JetBrains Mono"; font-size: 24px; font-weight: 600; letter-spacing: 0.1em; color: #a9471f; }
+    #st-t { position: absolute; left: 146px; top: 210px; width: 760px; font-family: "Newsreader"; font-size: 96px; font-weight: 500; line-height: 0.98; letter-spacing: -0.02em; }
+    #st-s { position: absolute; left: 150px; top: 430px; width: 640px; font-family: "JetBrains Mono"; font-size: 22px; font-weight: 600; line-height: 1.5; color: #4f6570; }
+    .st-cap { position: absolute; left: 150px; top: 580px; width: 720px; }
+    .st-cap .big { font-family: "Newsreader"; font-size: 120px; font-weight: 500; line-height: 1; letter-spacing: -0.02em; color: #a9471f; white-space: nowrap; }
+    .st-cap .big small { font-size: 0.4em; }
+    .st-cap .txt { font-family: "Newsreader"; font-size: 50px; line-height: 1.12; }
+    .st-cap .txt b { font-weight: 600; color: #a9471f; }
+    .st-cap .txt i { color: #1f7a6c; font-weight: 600; font-style: normal; }
+    .st-cap .m { margin-top: 18px; font-family: "JetBrains Mono"; font-size: 22px; font-weight: 600; letter-spacing: 0.08em; color: #4f6570; }
+    #st-base { position: absolute; left: 960px; top: 760px; width: 760px; height: 3px; background: #10283a; transform-origin: 0 50%; }
+    .st-bar { position: absolute; width: 200px; margin-left: -100px; border-radius: 14px 14px 0 0; background: #c9d6dc; transform-origin: 50% 100%; overflow: hidden; }
+    .st-pl { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, #2f9a89, #1f7a6c); transform-origin: 50% 100%; }
+    .st-kg { position: absolute; width: 300px; margin-left: -150px; text-align: center; font-family: "Newsreader"; font-size: 64px; font-weight: 500; white-space: nowrap; }
+    .st-kg small { font-size: 0.45em; color: #4f6570; }
+    .st-pc { position: absolute; font-family: "JetBrains Mono"; font-size: 26px; font-weight: 700; color: #1f7a6c; white-space: nowrap; }
+    .st-ph { position: absolute; width: 220px; height: 140px; margin-left: -110px; border-radius: 14px; overflow: hidden; box-shadow: 0 12px 30px rgba(16,40,58,0.18); }
+    .st-ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .st-lb { position: absolute; width: 300px; margin-left: -150px; text-align: center; font-family: "JetBrains Mono"; font-size: 22px; font-weight: 600; color: #10283a; }
+    #st-flood { position: absolute; inset: 0; background: #10283a; clip-path: inset(0 0 100% 0); }
+  </style>
+  <style>/* 9:16 layout */
+    #st-k { left: 120px; top: 300px; }
+    #st-t { left: 116px; top: 336px; width: 860px; font-size: 86px; }
+    #st-s { left: 120px; top: 520px; width: 840px; }
+    .st-cap { left: 120px; top: 600px; width: 840px; }
+    .st-cap .txt { font-size: 46px; }
+    #st-base { left: 240px; top: 1230px; width: 600px; }
+    .st-ph { display: none; }
+  </style>
+  <div id="root" data-composition-id="study" data-width="1080" data-height="1920">
+    <div id="st-stage" class="clip" data-start="0" data-duration="10" data-track-index="0" style="position:absolute;inset:0">
+      <div id="st-grid"></div>
+      <div id="st-k">B.ENG FINAL-YEAR RESEARCH · 2026</div>
+      <div id="st-t">Hostel solid waste study</div>
+      <div id="st-s">Rivers State University · 20 rooms a hostel · six sampling days</div>
+      <div class="st-cap" id="st-c1"><div class="txt">The female hostel made about <b>five times</b> as much waste</div></div>
+      <div class="st-cap" id="st-c2"><div class="big">150.4 <small>kg</small></div><div class="m">SORTED AND WEIGHED BY HAND</div></div>
+      <div class="st-cap" id="st-c3"><div class="txt">About <i>80%</i> of it, by weight, was <i>plastic</i></div></div>
+      <div id="st-base"></div>
+      <div class="st-bar" id="st-b0" style="left:380px;top:1151px;height:79px"><div class="st-pl" id="st-p0" style="height:100%"></div></div>
+      <div class="st-bar" id="st-b1" style="left:700px;top:828px;height:402px"><div class="st-pl" id="st-p1" style="height:100%"></div></div>
+      <div class="st-kg" id="st-k0" style="left:380px;top:1071px"><span>0</span> <small>kg</small></div>
+      <div class="st-kg" id="st-k1" style="left:700px;top:748px"><span>0</span> <small>kg</small></div>
+      <div class="st-pc" id="st-q0" style="left:492px;top:1172px">78%</div>
+      <div class="st-pc" id="st-q1" style="left:812px;top:1000px">80%</div>
+      <div class="st-ph" id="st-h0" style="left:1150px;top:790px"><img src="assets/img/hostel-e.jpg" alt=""></div>
+      <div class="st-ph" id="st-h1" style="left:1530px;top:790px"><img src="assets/img/hostel-d.jpg" alt=""></div>
+      <div class="st-lb" id="st-l0" style="left:380px;top:1246px">Hostel E · male</div>
+      <div class="st-lb" id="st-l1" style="left:700px;top:1246px">Hostel D · female</div>
+      <div id="st-flood"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // the study
+      tl.fromTo("#st-grid", { opacity: 0 }, { opacity: 1, duration: 0.8 }, 0);
+      tl.fromTo("#st-k", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 0.25);
+      tl.fromTo("#st-t", { opacity: 0, y: 26, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, 0.35);
+      tl.fromTo("#st-s", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.7);
+      // the two hostels, then what each produced over the six days
+      tl.fromTo("#st-base", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power3.inOut" }, 0.6);
+      [0, 1].forEach((i) => {
+        tl.fromTo(`#st-h${i}`, { opacity: 0, y: 30, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.5)" }, 0.85 + i * 0.15);
+        tl.fromTo(`#st-l${i}`, { opacity: 0 }, { opacity: 1, duration: 0.3 }, 1.0 + i * 0.15);
+      });
+      tl.set(".st-pl", { scaleY: 0 }, 0);
+      const KG = [24.8, 125.6], C = [{ v: 0 }, { v: 0 }];
+      const spans = [document.querySelector("#st-k0 span"), document.querySelector("#st-k1 span")];
+      [0, 1].forEach((i) => {
+        const t = 1.5 + i * 0.25, d = i ? 1.6 : 0.8;
+        tl.fromTo(`#st-b${i}`, { scaleY: 0 }, { scaleY: 1, duration: d, ease: "power3.inOut" }, t);
+        tl.fromTo(`#st-k${i}`, { opacity: 0, y: 1 }, { opacity: 1, y: 0, duration: 0.3 }, t + d - 0.4);
+        tl.fromTo(C[i], { v: 0 }, { v: KG[i], duration: d, ease: "power3.inOut", onUpdate: () => (spans[i].textContent = C[i].v.toFixed(1)) }, t);
+      });
+      tl.fromTo("#st-c1", { opacity: 0, y: 20, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "power3.out" }, 3.2);
+      tl.to("#st-c1", { opacity: 0, y: -20, filter: "blur(8px)", duration: 0.3, ease: "power2.in" }, 5.0);
+      // the total
+      tl.fromTo("#st-c2", { opacity: 0, y: 20, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "power3.out" }, 5.25);
+      tl.to("#st-c2", { opacity: 0, y: -20, filter: "blur(8px)", duration: 0.3, ease: "power2.in" }, 6.9);
+      // what it was: the plastic share fills each bar
+      tl.to("#st-p0", { scaleY: 0.7846, duration: 0.8, ease: "power2.inOut" }, 7.05);
+      tl.to("#st-p1", { scaleY: 0.8046, duration: 1.0, ease: "power2.inOut" }, 7.15);
+      tl.fromTo(["#st-q0", "#st-q1"], { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.35, stagger: 0.12 }, 7.75);
+      tl.fromTo("#st-c3", { opacity: 0, y: 20, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "power3.out" }, 7.2);
+      // the drawing sheet comes back down over it
+      tl.fromTo("#st-flood", { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 0.6, ease: "power3.in" }, 9.4);
+      window.__timelines["study"] = tl;
+    })();
+  </script>
+</template>

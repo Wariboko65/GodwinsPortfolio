@@ -1,0 +1,81 @@
+<template>
+  <style>
+    @font-face { font-family: "Newsreader"; src: url("assets/fonts/newsreader.woff2") format("woff2"); font-weight: 200 800; }
+    @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jbmono.woff2") format("woff2"); font-weight: 100 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #10283a; font-family: "Inter"; color: #eef4f6; }
+    .bp-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(207,227,238,0.13) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(207,227,238,0.13) 1.5px, transparent 1.5px),
+      linear-gradient(rgba(207,227,238,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(207,227,238,0.05) 1px, transparent 1px);
+      background-size: 200px 200px, 200px 200px, 40px 40px, 40px 40px; }
+    .bp-vig { position: absolute; inset: 0; background: radial-gradient(ellipse 75% 75% at 50% 50%, rgba(16,40,58,0) 40%, rgba(6,16,24,0.6) 100%); }
+    #so-box { position: absolute; left: 340px; top: 260px; width: 1240px; height: 520px; }
+    .so-ln { position: absolute; background: #dbe9f0; }
+    .so-h { height: 3px; transform-origin: 0 50%; }
+    .so-v { width: 3px; transform-origin: 50% 0; }
+    .so-l { position: absolute; font-family: "JetBrains Mono"; font-size: 18px; font-weight: 600; letter-spacing: 0.14em; color: #8fb0c0; }
+    .so-val { position: absolute; font-family: "Newsreader"; font-size: 40px; font-weight: 500; white-space: nowrap; }
+    #so-name { position: absolute; left: 44px; top: 70px; font-family: "Newsreader"; font-size: 116px; font-weight: 500; letter-spacing: -0.025em; white-space: nowrap; }
+    #so-url { position: absolute; left: 44px; top: 444px; font-family: "JetBrains Mono"; font-size: 34px; font-weight: 600; color: #eef4f6; white-space: pre; }
+    #so-url i { font-style: normal; }
+    #so-caret { position: absolute; left: 44px; top: 440px; width: 3px; height: 44px; background: #e98a55; }
+    #so-stamp { position: absolute; left: 960px; top: 400px; padding: 18px 34px; border: 7px solid #e98a55; border-radius: 18px; color: #e98a55;
+      font-family: "JetBrains Mono"; font-size: 44px; font-weight: 800; letter-spacing: 0.08em; white-space: nowrap; transform: rotate(-8deg); }
+    #so-stamp small { display: block; font-size: 20px; letter-spacing: 0.2em; font-weight: 700; margin-top: 4px; text-align: center; }
+    #so-q { position: absolute; left: 0; width: 1920px; top: 150px; text-align: center; font-family: "Newsreader"; font-style: italic; font-size: 52px; color: #cfe3ee; }
+  </style>
+  <style>/* 9:16 layout */
+    #so-q { left: 120px; width: 840px; top: 290px; font-size: 48px; line-height: 1.2; }
+    #so-box { left: 90px; top: 430px; width: 900px; height: 760px; }
+    #so-name { top: 66px; width: 820px; white-space: normal; font-size: 104px; line-height: 1.0; }
+    .so-val { font-size: 32px; }
+    #so-url { top: 662px; font-size: 30px; }
+    #so-caret { top: 658px; height: 38px; }
+    #so-stamp { left: 390px; top: 420px; }
+  </style>
+  <div id="root" data-composition-id="signoff" data-width="1080" data-height="1920">
+    <div id="so-stage" class="clip" data-start="0" data-duration="6.8" data-track-index="0" style="position:absolute;inset:0">
+      <div class="bp-grid"></div><div class="bp-vig"></div>
+      <div id="so-q">Got a site, a study or a structure in mind?</div>
+      <div id="so-box">
+        <div class="so-ln so-h" style="left:0;top:0;width:900px"></div>
+        <div class="so-ln so-h" style="left:0;top:757px;width:900px"></div>
+        <div class="so-ln so-v" style="left:0;top:0;height:760px"></div>
+        <div class="so-ln so-v" style="left:897px;top:0;height:760px"></div>
+        <div class="so-ln so-h" style="left:0;top:300px;width:900px"></div>
+        <div class="so-ln so-h" style="left:0;top:600px;width:900px"></div>
+        <div class="so-ln so-v" style="left:520px;top:240px;height:0px;display:none"></div>
+        <div class="so-ln so-v" style="left:880px;top:240px;height:0px;display:none"></div>
+        <div class="so-l" style="left:44px;top:36px">DRAWN BY</div>
+        <div id="so-name">John Godwin Oamien</div>
+        <div class="so-l" style="left:44px;top:322px">DISCIPLINE</div><div class="so-val" style="left:44px;top:352px">Civil &amp; Environmental</div>
+        <div class="so-l" style="left:44px;top:412px">DEGREE</div><div class="so-val" style="left:44px;top:442px">B.Eng. 2026</div>
+        <div class="so-l" style="left:44px;top:502px">SHEET</div><div class="so-val" style="left:44px;top:532px">/engineering</div>
+        <div class="so-l" style="left:44px;top:628px">FIND IT AT</div>
+        <div id="so-url"></div><div id="so-caret"></div>
+        <div id="so-stamp">LET'S BUILD IT<small>CHECKED · SIGNED</small></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const URL_ = "godwins-portfolio.vercel.app/engineering", CELL = 34 * 0.6;
+      document.getElementById("so-url").innerHTML = [...URL_].map((c) => `<i>${c}</i>`).join("");
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#so-q", { opacity: 0, y: 14, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power3.out" }, 0.25);
+      // the title block draws itself
+      tl.fromTo("#so-box .so-h", { scaleX: 0 }, { scaleX: 1, duration: 0.55, ease: "power3.inOut", stagger: 0.07 }, 0.5);
+      tl.fromTo("#so-box .so-v", { scaleY: 0 }, { scaleY: 1, duration: 0.45, ease: "power3.inOut", stagger: 0.07 }, 0.7);
+      tl.fromTo("#so-box .so-l", { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.06 }, 1.05);
+      tl.fromTo("#so-name", { opacity: 0, y: 20, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, 1.2);
+      tl.fromTo("#so-box .so-val", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out", stagger: 0.1 }, 1.55);
+      // the address is typed into its box
+      const keys = gsap.utils.toArray("#so-url i");
+      keys.forEach((k, i) => tl.fromTo(k, { opacity: 0 }, { opacity: 1, duration: 0.01 }, 2.05 + i * 0.03));
+      tl.fromTo("#so-caret", { x: 0, opacity: 1 }, { x: CELL * keys.length, duration: keys.length * 0.03, ease: `steps(${keys.length})` }, 2.05);
+      tl.to("#so-caret", { opacity: 0, duration: 0.01 }, 3.4);
+      // and it is stamped
+      tl.fromTo("#so-stamp", { opacity: 0, scale: 2.4, rotation: -14 }, { opacity: 0.95, scale: 1, rotation: -8, duration: 0.22, ease: "power4.in" }, 3.75);
+      tl.to("#so-box", { x: 5, y: 4, duration: 0.05, yoyo: true, repeat: 1 }, 3.97);
+      window.__timelines["signoff"] = tl;
+    })();
+  </script>
+</template>

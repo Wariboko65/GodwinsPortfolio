@@ -1,0 +1,78 @@
+<template>
+  <style>
+    @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jbmono.woff2") format("woff2"); font-weight: 100 800; }
+    @font-face { font-family: "Newsreader"; src: url("assets/fonts/newsreader.woff2") format("woff2"); font-weight: 200 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0c0f; font-family: "Inter"; color: #f2f2ee; }
+    .ed-g { position: absolute; width: 1000px; height: 800px; filter: blur(40px); }
+    #ed-g1 { left: 80px; top: 180px; background: radial-gradient(closest-side, rgba(200,241,105,0.26), rgba(200,241,105,0) 70%); }
+    #ed-g2 { left: 840px; top: 120px; background: radial-gradient(closest-side, rgba(233,138,85,0.26), rgba(233,138,85,0) 70%); }
+    #ed-q { position: absolute; left: 0; width: 1920px; top: 470px; text-align: center; font-size: 96px; font-weight: 700; letter-spacing: -0.035em; white-space: nowrap; }
+    #ed-q span, #ed-l span { display: inline-block; }
+    #ed-l { position: absolute; left: 0; width: 1920px; top: 470px; text-align: center; font-size: 110px; font-weight: 800; letter-spacing: -0.04em; white-space: nowrap; }
+    #ed-bar { position: absolute; left: 510px; top: 700px; width: 900px; height: 112px; background: #fff; border-radius: 56px; color: #15171a; box-shadow: 0 0 80px rgba(200,241,105,0.18); }
+    #ed-txt { position: absolute; left: 44px; top: 32px; font-family: "JetBrains Mono"; font-size: 38px; font-weight: 600; white-space: pre; }
+    #ed-txt i { font-style: normal; }
+    #ed-caret { position: absolute; left: 44px; top: 30px; width: 4px; height: 52px; background: #2f80ff; border-radius: 2px; }
+    #ed-send { position: absolute; left: 818px; top: 22px; width: 68px; height: 68px; border-radius: 50%; background: #2f80ff; }
+    #ed-send svg { position: absolute; left: 18px; top: 16px; width: 32px; height: 36px; }
+    #ed-name { position: absolute; left: 0; width: 1920px; top: 430px; text-align: center; font-size: 140px; font-weight: 800; letter-spacing: -0.045em; white-space: nowrap; }
+    #ed-name span { display: inline-block; }
+    #ed-tags { position: absolute; left: 0; width: 1920px; top: 610px; text-align: center; white-space: nowrap; }
+    #ed-sw { font-family: "JetBrains Mono"; font-size: 36px; font-weight: 600; color: #c8f169; }
+    #ed-en { font-family: "Newsreader"; font-style: italic; font-size: 44px; color: #e98a55; margin-left: 44px; }
+    #ed-url { position: absolute; left: 960px; top: 720px; transform: translateX(-50%); font-family: "JetBrains Mono"; font-size: 32px; font-weight: 600; color: #0b0c0f; background: #f2f2ee; padding: 12px 30px; border-radius: 999px; white-space: nowrap; }
+  </style>
+  <style>/* 9:16 layout */
+    #ed-g1 { left: -200px; top: 500px; }
+    #ed-g2 { left: 300px; top: 700px; }
+    #ed-q { width: 840px; left: 120px; top: 680px; white-space: normal; font-size: 104px; line-height: 1.05; }
+    #ed-l { width: 1080px; top: 760px; font-size: 120px; }
+    #ed-bar { left: 120px; top: 1040px; width: 840px; }
+    #ed-send { left: 756px; }
+    #ed-name { width: 840px; left: 120px; top: 620px; white-space: normal; font-size: 128px; line-height: 1.0; }
+    #ed-tags { width: 1080px; top: 920px; }
+    #ed-url { left: 540px; top: 1030px; }
+  </style>
+  <div id="root" data-composition-id="end" data-width="1080" data-height="1920">
+    <div id="ed-stage" class="clip" data-start="0" data-duration="7.8" data-track-index="0" style="position:absolute;inset:0">
+      <div class="ed-g" id="ed-g1"></div><div class="ed-g" id="ed-g2"></div>
+      <div id="ed-q"><span>Got</span> <span>a</span> <span>project</span> <span>in</span> <span>mind?</span></div>
+      <div id="ed-l"><span>Let's</span> <span id="ed-build">build</span> <span>it.</span></div>
+      <div id="ed-bar"><div id="ed-txt"></div><div id="ed-caret"></div>
+        <div id="ed-send"><svg viewBox="0 0 32 36"><path d="M16 32 V5 M5 15 L16 4 L27 15" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+      <div id="ed-name"><span>John</span> <span>Godwin</span> <span>Oamien</span></div>
+      <div id="ed-tags"><span id="ed-sw">/software</span><span id="ed-en">/engineering</span></div>
+      <div id="ed-url">godwins-portfolio.vercel.app</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const URL_ = "godwins-portfolio.vercel.app";
+      document.getElementById("ed-txt").innerHTML = [...URL_].map((c) => `<i>${c}</i>`).join("");
+      const CELL = 38 * 0.6;  // JetBrains Mono advance: 0.6 em
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(".ed-g", { opacity: 0 }, { opacity: 1, duration: 1.0 }, 0);
+      tl.fromTo("#ed-g1", { x: 0, y: 0 }, { x: 120, y: -40, duration: 7.8, ease: "sine.inOut" }, 0);
+      tl.fromTo("#ed-g2", { x: 0, y: 0 }, { x: -120, y: 40, duration: 7.8, ease: "sine.inOut" }, 0);
+      // the question, word by word from grey to white
+      tl.fromTo("#ed-q span", { opacity: 0, color: "#55585e", filter: "blur(8px)" }, { opacity: 1, color: "#f2f2ee", filter: "blur(0px)", duration: 0.3, ease: "power3.out", stagger: 0.09 }, 0.2);
+      tl.to("#ed-q", { opacity: 0, filter: "blur(10px)", duration: 0.3, ease: "power2.in" }, 1.55);
+      tl.fromTo("#ed-l span", { opacity: 0, y: 30, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.4, ease: "power3.out", stagger: 0.1 }, 1.75);
+      tl.fromTo("#ed-build", { color: "#f2f2ee" }, { color: "#c8f169", duration: 0.35, ease: "power1.inOut" }, 2.25);
+      tl.to("#ed-build", { color: "#e98a55", duration: 0.5, ease: "power1.inOut" }, 2.75);
+      // the message bar again: the link is typed and sent
+      tl.fromTo("#ed-bar", { opacity: 0, y: 120 }, { opacity: 1, y: 0, duration: 0.55, ease: "expo.out" }, 3.0);
+      const keys = gsap.utils.toArray("#ed-txt i");
+      keys.forEach((k, i) => tl.fromTo(k, { opacity: 0 }, { opacity: 1, duration: 0.01 }, 3.35 + i * 0.045));
+      tl.fromTo("#ed-caret", { x: 0 }, { x: CELL * keys.length, duration: keys.length * 0.045, ease: `steps(${keys.length})` }, 3.35);
+      tl.to("#ed-send", { scale: 0.86, duration: 0.08, yoyo: true, repeat: 1 }, 4.75);
+      tl.to("#ed-l", { opacity: 0, y: -60, filter: "blur(10px)", duration: 0.35, ease: "power2.in" }, 4.85);
+      tl.to("#ed-bar", { opacity: 0, scale: 0.9, y: 20, filter: "blur(8px)", duration: 0.35, ease: "power2.in" }, 4.9);
+      // the mark
+      tl.fromTo("#ed-name span", { opacity: 0, filter: "blur(12px)", y: 20 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.45, ease: "power3.out", stagger: 0.1 }, 5.1);
+      tl.fromTo(["#ed-sw", "#ed-en"], { opacity: 0 }, { opacity: 1, duration: 0.35, stagger: 0.12 }, 5.55);
+      tl.fromTo("#ed-url", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 5.8);
+      window.__timelines["end"] = tl;
+    })();
+  </script>
+</template>
