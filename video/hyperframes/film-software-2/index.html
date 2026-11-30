@@ -11,16 +11,16 @@
     </style>
   </head>
   <body>
-    <!-- Software film, 37.8 s: the message bar, the glowing line, the curved screen and the JOPAD flow,
-         the Jason campaign page (privacy-gated donation, one-tap share), the stack, the link sent. Facts: src/data/software.ts. -->
-    <div id="root" data-composition-id="main" data-start="0" data-duration="37.8" data-width="1920" data-height="1080" data-motion-blur="on">
-      <div id="hi" data-composition-id="hi" data-composition-src="compositions/hi.html" data-start="0" data-duration="4.8" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
-      <div id="wave" data-composition-id="wave" data-composition-src="compositions/wave.html" data-start="4.8" data-duration="3.3" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
-      <div id="screen" data-composition-id="screen" data-composition-src="compositions/screen.html" data-start="8.1" data-duration="8" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
-      <div id="jason" data-composition-id="jason" data-composition-src="compositions/jason.html" data-start="16.1" data-duration="9.5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
-      <div id="stack" data-composition-id="stack" data-composition-src="compositions/stack.html" data-start="25.6" data-duration="4.4" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
-      <div id="end" data-composition-id="end" data-composition-src="compositions/end.html" data-start="30" data-duration="7.8" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
-      <audio id="sound-design" class="clip" src="assets/audio/score.wav" data-start="0" data-duration="37.8" data-track-index="3" data-volume="1"></audio>
+    <!-- Software film, 40.9 s, its own code-and-browser language: a terminal, a wall of browser windows, one JOPAD booking
+         travelling through the system, the Jason campaign page, the stack, and a git push that opens the live page. Facts: src/data/software.ts. -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="40.9" data-width="1920" data-height="1080" data-motion-blur="on">
+      <div id="terminal" data-composition-id="terminal" data-composition-src="compositions/terminal.html" data-start="0" data-duration="5.5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="wall" data-composition-id="wall" data-composition-src="compositions/wall.html" data-start="5.5" data-duration="6" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="request" data-composition-id="request" data-composition-src="compositions/request.html" data-start="11.5" data-duration="8" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="jason" data-composition-id="jason" data-composition-src="compositions/jason.html" data-start="19.5" data-duration="9.5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="stack" data-composition-id="stack" data-composition-src="compositions/stack.html" data-start="29" data-duration="4.4" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="deploy" data-composition-id="deploy" data-composition-src="compositions/deploy.html" data-start="33.4" data-duration="7.5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <audio id="sound-design" class="clip" src="assets/audio/score.wav" data-start="0" data-duration="40.9" data-track-index="3" data-volume="1"></audio>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
