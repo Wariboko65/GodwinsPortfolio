@@ -18,7 +18,10 @@ def L(n, f=2800):
     if (n, f) not in cache: cache[(n, f)] = soft(sf.read(f"{FOLEY}/{n}.wav")[0].astype(np.float64), f)
     return cache[(n, f)]
 def take(k, f=2800): p = POOL[k]; turn[k] = (turn[k] + 1 + int(rng.integers(0, 2))) % len(p); return L(p[turn[k]], f)
-S = Score(dur=36.5)
+S = Score(dur=38.2)
+_place = S.place
+def _warp(sig, t, *a, **k): return _place(sig, t if t < 4.9 else t + 1.65, *a, **k)
+S.place = _warp  # the opening grew by 1.65 s at 4.9 s (the environmental step + its hold)
 def swell(t, d, g, f0=180, f1=1800, x0=960, x1=960, send=0.6): S.place(air(d, f0, f1, 1.1, 0.6), t=t, gain=g, pan=pan_of(x0), pan_to=pan_of(x1), send=send)
 def chime(t, notes, g=0.05, gap=0.06, send=0.65):
     for k, f in enumerate(notes): S.place(glass(f, 1.6, 0.35), t=t + k * gap, gain=g, send=send)
@@ -48,7 +51,11 @@ swell(1.7, 0.6, 0.07, 300, 900, 960, 960)
 swell(2.15, 0.5, 0.05, 900, 3000)
 swell(3.42, 0.5, 0.09, 2200, 500, 1200, 700)                       # the letters scatter...
 chime(3.8, [1046.5, 1318.5, 1568.0, 2093.0], 0.03, 0.09)            # ...and reassemble
-warm(4.95, 0.18); chime(4.97, [784.0, 987.8, 1174.7], 0.035, 0.03)  # "I'm both."
+swell(4.6, 0.55, 0.05, 600, 1400, 600, 1300)                       # "civil" and "engineer" glide apart...
+S.place = _place
+chime(4.86, [1174.7, 1396.9, 1760.0], 0.03, 0.06)                  # ..."& environmental" arrives (unshifted times)
+S.place = _warp
+warm(4.95, 0.18); chime(4.97, [784.0, 987.8, 1174.7], 0.035, 0.03)  # "I'm both." (shifted to 6.6)
 swell(5.5, 0.85, 0.16, 160, 2200, 1100, 960)                       # the iris opens on the dark
 # B · wave (6.3-9.6): a breathing pad under the line, the title, the line flattens and brightens
 warm(6.3, 0.2, 55); pad(6.3, 3.4, [220.0, 329.6, 440.0], 0.045)
