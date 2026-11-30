@@ -1,0 +1,105 @@
+<template>
+  <style>
+    @font-face { font-family: "Noto Color Emoji"; src: url("assets/fonts/NotoColorEmoji.ttf") format("truetype"); }
+    #root { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(ellipse 70% 70% at 50% 45%, #fbfaf7 0%, #ecebe6 70%, #d9d8d2 100%); font-family: "Inter", "Noto Color Emoji"; color: #15171a; }
+    #hi-bar { position: absolute; left: 510px; top: 470px; width: 900px; height: 112px; background: #fff; border-radius: 56px; box-shadow: 0 18px 60px rgba(20,22,26,0.14), inset 0 0 0 1.5px rgba(20,22,26,0.06); }
+    #hi-ph { position: absolute; left: 44px; top: 34px; font-size: 38px; color: #a5a7ab; }
+    #hi-txt { position: absolute; left: 44px; top: 30px; font-size: 42px; font-weight: 600; white-space: nowrap; }
+    #hi-txt span { display: inline-block; white-space: pre; }
+    #hi-caret { position: absolute; left: 44px; top: 30px; width: 4px; height: 52px; background: #2f80ff; border-radius: 2px; }
+    #hi-send { position: absolute; left: 818px; top: 22px; width: 68px; height: 68px; border-radius: 50%; background: #c8c9cc; }
+    #hi-send svg { position: absolute; left: 18px; top: 16px; width: 32px; height: 36px; }
+    #hi-bub { position: absolute; left: 1010px; top: 300px; padding: 26px 40px; background: #2f80ff; color: #fff; border-radius: 44px 44px 12px 44px; font-size: 46px; font-weight: 600; white-space: nowrap; transform-origin: 100% 100%; }
+    #hi-line { position: absolute; left: 0; width: 1920px; top: 560px; text-align: center; font-size: 104px; font-weight: 800; letter-spacing: -0.035em; white-space: nowrap; }
+    #hi-line .w { display: inline-block; }
+    .ch { display: inline-block; white-space: pre; }
+    #hi-a, #hi-b, #hi-c { position: absolute; left: 0; width: 1920px; top: 0; text-align: center; white-space: nowrap; }
+    #hi-b, #hi-c { color: #a9471f; }
+    #hi-c .env { color: #0f6b5e; }
+    #hi-kick { position: absolute; left: 0; width: 1920px; top: 488px; text-align: center; font-size: 46px; font-weight: 600; color: #6b6e73; letter-spacing: -0.01em; }
+    #hi-both { position: absolute; left: 0; width: 1920px; top: 560px; text-align: center; font-size: 140px; font-weight: 800; letter-spacing: -0.04em; white-space: nowrap; }
+    #hi-both b { color: #15171a; background: #c8f169; padding: 0 26px; border-radius: 26px; font-weight: 800; }
+    #hi-dot { display: inline-block; width: 30px; height: 30px; border-radius: 50%; background: #15171a; margin-left: 10px; }
+    #hi-iris { position: absolute; inset: 0; background: #0b0c0f; clip-path: circle(0px at 50% 50%); }
+  </style>
+  <div id="root" data-composition-id="hi" data-width="1920" data-height="1080">
+    <div id="hi-stage" class="clip" data-start="0" data-duration="7.95" data-track-index="0" style="position:absolute;inset:0">
+      <div id="hi-bub">Hi, I'm John <span style="font-family:'Noto Color Emoji'">👋</span></div>
+      <div id="hi-bar"><div id="hi-ph">Message</div><div id="hi-txt"></div><div id="hi-caret"></div>
+        <div id="hi-send"><svg viewBox="0 0 32 36"><path d="M16 32 V5 M5 15 L16 4 L27 15" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+      <div id="hi-line"><span class="w">I'm a&nbsp;</span><span class="w" style="position:relative;width:1px"></span></div>
+      <div id="hi-kick">I'm a</div>
+      <div id="hi-words" style="position:absolute;left:0;top:560px;width:1920px;height:130px;font-size:96px;font-weight:800;letter-spacing:-0.035em">
+        <div id="hi-a"></div><div id="hi-b"></div><div id="hi-c"></div></div>
+      <div id="hi-both">I'm <b>both</b><span id="hi-dot"></span></div>
+      <div id="hi-iris"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const TYPED = "Hi, I'm John 👋";
+      const txt = document.getElementById("hi-txt");
+      txt.innerHTML = [...TYPED].map((c) => c === "👋" ? `<span style="font-family:'Noto Color Emoji'">${c}</span>` : `<span>${c}</span>`).join("");
+      const split = (el, s) => (el.innerHTML = [...s].map((c) => `<span class="ch">${c}</span>`).join(""));
+      split(document.getElementById("hi-a"), "software developer");
+      split(document.getElementById("hi-b"), "civil engineer");
+      // state 3 keeps "civil" and "engineer" and puts "& environmental" between them
+      const C = "civil & environmental engineer", ENV0 = 6, ENV1 = 21;
+      document.getElementById("hi-c").innerHTML = [...C].map((c, i) => `<span class="ch${i >= ENV0 && i < ENV1 ? " env" : ""}">${c}</span>`).join("");
+      document.getElementById("hi-line").style.display = "none";
+      const build = () => {
+        // measure once (fonts are loaded): where the caret sits after each typed character, where the full stop is
+        const spans = [...txt.children];
+        const x0 = txt.getBoundingClientRect().left, bar = document.getElementById("hi-bar").getBoundingClientRect().left;
+        const ends = spans.map((s) => s.getBoundingClientRect().right - bar);
+        const dot = document.getElementById("hi-dot").getBoundingClientRect();
+        const cx = dot.left + dot.width / 2, cy = dot.top + dot.height / 2;
+        const bR = [...document.querySelectorAll("#hi-b .ch")].map((e) => e.getBoundingClientRect().left);
+        const cEls = [...document.querySelectorAll("#hi-c .ch")];
+        const cR = cEls.map((e) => e.getBoundingClientRect().left);
+        // state-3 letter index -> state-2 letter index for the shared words ("civil" 0-4, "engineer" 21-28 <- 6-13)
+        const shared = (i) => (i <= 4 ? i : i >= 22 ? i - 16 : -1);
+        const tl = gsap.timeline({ paused: true });
+        // 1. typing: each key reveals its character, the caret steps to its end
+        spans.forEach((s, i) => {
+          const t = 0.18 + i * 0.075;
+          tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.01 }, t);
+          tl.fromTo("#hi-caret", { x: i ? ends[i - 1] - 44 + 2 : 0 }, { x: ends[i] - 44 + 2, duration: 0.01 }, t);
+        });
+        tl.fromTo("#hi-ph", { opacity: 1 }, { opacity: 0, duration: 0.01 }, 0.18);
+        tl.fromTo("#hi-send", { backgroundColor: "#c8c9cc", scale: 1 }, { backgroundColor: "#2f80ff", scale: 1, duration: 0.18 }, 0.3);
+        // 2. send: the button gives, the text leaves the field and lands as a bubble; the bar settles lower
+        tl.to("#hi-send", { scale: 0.86, duration: 0.08, yoyo: true, repeat: 1, ease: "power2.out" }, 1.45);
+        tl.to(["#hi-txt", "#hi-caret"], { opacity: 0, y: -40, duration: 0.18, ease: "power2.in" }, 1.5);
+        tl.fromTo("#hi-bub", { opacity: 0, scale: 0.4, y: 120 }, { opacity: 1, scale: 1, y: 0, duration: 0.55, ease: "back.out(1.6)" }, 1.55);
+        tl.to("#hi-bar", { y: 420, opacity: 0.0, duration: 0.6, ease: "power3.inOut" }, 1.7);
+        // 3. the line, then it comes apart and reassembles as the other career
+        const a = gsap.utils.toArray("#hi-a .ch"), b = gsap.utils.toArray("#hi-b .ch");
+        tl.fromTo("#hi-kick", { opacity: 0, y: 16, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }, 2.15);
+        tl.fromTo(a, { opacity: 0, y: 40, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "power3.out", stagger: 0.018 }, 2.2);
+        const scatter = (i) => ({ x: ((i * 37) % 23 - 11) * 9, y: ((i * 53) % 17 - 8) * 12, rotation: ((i * 29) % 31 - 15) * 2 });
+        a.forEach((c, i) => tl.to(c, { ...scatter(i), opacity: 0, filter: "blur(6px)", duration: 0.42, ease: "power2.in" }, 3.45 + i * 0.012));
+        b.forEach((c) => tl.set(c, { opacity: 0 }, 0));
+        b.forEach((c, i) => tl.fromTo(c, { ...scatter(i + 7), opacity: 0, filter: "blur(6px)" }, { x: 0, y: 0, rotation: 0, opacity: 1, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, 3.78 + i * 0.018));
+        // 4. "civil" and "engineer" glide apart and "& environmental" arrives between them
+        cEls.forEach((c, i) => {
+          const j = shared(i);
+          if (j >= 0) {
+            tl.set(c, { opacity: 0, x: bR[j] - cR[i] }, 0);
+            tl.set(c, { opacity: 1 }, 4.62);
+            tl.to(c, { x: 0, duration: 0.55, ease: "power3.inOut" }, 4.62);
+          } else {
+            tl.fromTo(c, { opacity: 0, y: 46, scale: 0.6, filter: "blur(8px)" }, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.42, ease: "back.out(1.7)" }, 4.86 + (i - ENV0) * 0.022);
+          }
+        });
+        tl.set(b, { opacity: 0 }, 4.62);
+        // 5. "I'm both." — then its full stop opens into the next world
+        tl.to(["#hi-words", "#hi-kick", "#hi-bub"], { opacity: 0, y: -50, filter: "blur(10px)", duration: 0.3, ease: "power3.in" }, 6.4);
+        tl.fromTo("#hi-both", { opacity: 0, scale: 0.92, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, 6.6);
+        tl.fromTo("#hi-iris", { clipPath: `circle(0px at ${cx}px ${cy}px)` }, { clipPath: `circle(2300px at ${cx}px ${cy}px)`, duration: 0.75, ease: "power3.in" }, 7.2);
+        window.__timelines["hi"] = tl;
+      };
+      document.fonts.ready.then(build);
+    })();
+  </script>
+</template>
