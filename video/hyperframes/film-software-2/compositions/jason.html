@@ -104,7 +104,8 @@
       press(3.1); tap("#js-don", 3.1);
       tl.to("#js-ov", { opacity: 1, duration: 0.3 }, 3.22);
       tl.fromTo("#js-mod", { opacity: 0, y: 70, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.5)" }, 3.25);
-      tl.to("#js-cursor", { ...at(1485, 658), duration: 0.7, ease: "power3.inOut" }, 3.2);   // leaves Donate as the modal rises, so it never rests on Cancel
+      tl.to("#js-cursor", { ...at(1390, 565), duration: 0.28, ease: "power2.out" }, 3.2);   // lifts off Donate up and over the modal text, never across Cancel
+      tl.to("#js-cursor", { ...at(1485, 658), duration: 0.5, ease: "power3.inOut" }, 3.5);
       press(4.4); tap("#js-yes", 4.4);
       tl.to("#js-shk", { y: -12, duration: 0.25, ease: "back.out(3)" }, 4.5);
       tl.to("#js-mod", { opacity: 0, y: -30, scale: 0.96, duration: 0.3, ease: "power2.in" }, 4.75);
