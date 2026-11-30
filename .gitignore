@@ -5,3 +5,6 @@ dist/
 .DS_Store
 .env*
 __pycache__/
+
+# HyperFrames render scratch directories
+video/renders/work-*/
