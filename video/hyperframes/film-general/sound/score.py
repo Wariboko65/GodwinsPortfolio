@@ -46,7 +46,7 @@ def pencil(t, d, g=0.18, x=500):
 # A · hi (0-6.3): the room opens, a message is typed and sent, the words rearrange, the full stop opens
 swell(0.0, 1.4, 0.08, 120, 600)
 keys(0.18, 14, 0.075, 0.12, 640, 26)
-chime(1.45, [1318.5, 1760.0], 0.1, 0.07); pop(1.6, 0.32, 520, 1250)
+chime(1.45, [1318.5, 1760.0], 0.045, 0.07); pop(1.6, 0.2, 520, 1250)
 swell(1.7, 0.6, 0.07, 300, 900, 960, 960)
 swell(2.15, 0.5, 0.05, 900, 3000)
 swell(3.42, 0.5, 0.09, 2200, 500, 1200, 700)                       # the letters scatter...
@@ -70,7 +70,7 @@ for i in range(4): pop(14.7 + i * 0.14, 0.16, 420 + i * 60, 900 + i * 220)
 chime(15.0, [1174.7, 1568.0], 0.035, 0.05)
 swell(16.25, 0.35, 0.05, 600, 1500)
 # D · notification (16.6-19.2): a soft two-note alert, a tap, the banner opens into the paper world
-chime(16.62, [1318.5, 1975.5], 0.11, 0.12)
+chime(16.62, [1318.5, 1975.5], 0.06, 0.12)
 S.place(take("tap", 1800), t=17.75, gain=0.12, send=0.3)
 swell(17.92, 0.85, 0.12, 200, 1300); S.place(take("slide", 2000), t=18.0, gain=0.14, send=0.45)
 # E · engineering (19.2-28.2): the pencil draws the plinth, the prints land, the study is weighed
