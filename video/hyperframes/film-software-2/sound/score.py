@@ -18,7 +18,7 @@ def L(n, f=2800):
     if (n, f) not in cache: cache[(n, f)] = soft(sf.read(f"{FOLEY}/{n}.wav")[0].astype(np.float64), f)
     return cache[(n, f)]
 def take(k, f=2800): p = POOL[k]; turn[k] = (turn[k] + 1 + int(rng.integers(0, 2))) % len(p); return L(p[turn[k]], f)
-S = Score(dur=41.4)
+S = Score(dur=40.4)
 def swell(t, d, g, f0=180, f1=1800, x0=960, x1=960, send=0.6): S.place(air(d, f0, f1, 1.1, 0.6), t=t, gain=g, pan=pan_of(x0), pan_to=pan_of(x1), send=send)
 def chime(t, notes, g=0.05, gap=0.06, send=0.65):
     for k, f in enumerate(notes): S.place(glass(f, 1.6, 0.35), t=t + k * gap, gain=g, send=send)
@@ -48,16 +48,16 @@ keys(1.85, 13, 0.055, 0.1, 700, 16); S.place(take("key", 2400), t=2.62, gain=0.1
 pop(2.8, 0.08, 520, 900); pop(2.92, 0.08, 560, 1000)
 warm(3.55, 0.2, 55); swell(3.4, 0.6, 0.08, 300, 1800); chime(3.6, [1174.7, 1568.0], 0.035, 0.12)
 swell(5.0, 0.5, 0.07, 1600, 300)
-# B · wall (5.5-11.5): the browser windows pop open from the centre outward, the wall drifts, it tips away
+# B · wall (5.5-10.5): the browser windows pop open from the centre outward, the wall drifts, it tips away
 W = 5.5
 warm(W, 0.16, 58); swell(W, 1.6, 0.07, 160, 1200)
 for i in range(10): pop(W + 0.12 + i * 0.12, 0.07 + 0.006 * (i % 3), 420 + (i * 53) % 260, 500 + (i * 197) % 920)
 chime(W + 1.15, [1318.5, 1760.0], 0.03, 0.08)
-swell(W + 1.5, 3.8, 0.04, 250, 800, 600, 1300)
-pad(W + 1.2, 4.6, [220.0, 329.6, 440.0], 0.035)
-swell(W + 5.3, 0.7, 0.09, 1400, 200)
-# C · request (11.5-19.5): JOPAD appears, the booking leaves the browser and lands at each service, the log fills
-R = 11.5
+swell(W + 1.5, 2.8, 0.04, 250, 800, 600, 1300)
+pad(W + 1.2, 3.6, [220.0, 329.6, 440.0], 0.035)
+swell(W + 4.3, 0.7, 0.09, 1400, 200)
+# C · request (10.5-18.5): JOPAD appears, the booking leaves the browser and lands at each service, the log fills
+R = 10.5
 chime(R + 0.3, [1174.7, 1568.0], 0.03, 0.06)
 for i in range(5): pop(R + 0.62 + i * 0.09, 0.1, 400 + i * 40, 260 + i * 350)
 S.place(take("tap", 1800), t=R + 1.62, gain=0.11, pan=pan_of(260), send=0.3); chime(R + 1.68, [987.8], 0.03)
@@ -69,7 +69,7 @@ for i in range(4):
 warm(R + 5.8, 0.18, 60); chime(R + 5.85, [1318.5, 1760.0, 2093.0], 0.03, 0.06)
 swell(R + 7.2, 0.6, 0.08, 1500, 250)
 # D · Jason (16.1-25.6): the paper world, the page rises, progress fills, Donate -> the modal -> unlocked, Share -> one tap
-J = 19.5
+J = 18.5
 swell(J, 0.8, 0.12, 200, 1300); warm(J + 0.1, 0.14, 70)
 swell(J + 0.35, 0.8, 0.05, 150, 700, 1300, 1300)
 chime(J + 0.62, [987.8, 1318.5], 0.03, 0.06)
@@ -85,12 +85,12 @@ S.place(take("tap", 1800), t=J + 7.15, gain=0.12, pan=pan_of(1100), send=0.3)
 chime(J + 7.32, [1318.5, 1760.0], 0.045, 0.07)                     # the message is ready
 swell(J + 8.5, 1.0, 0.07, 300, 900); swell(J + 8.85, 0.7, 0.12, 1400, 160)  # the dark comes up
 # E · stack (25.6-30): the layers build from the bottom up, the title, they fold away
-K = 29.0
+K = 28.0
 for i in range(5): warm(K + 0.2 + i * 0.22, 0.1, 58 + i * 6); pop(K + 0.22 + i * 0.22, 0.12, 340 + i * 50, 960)
 chime(K + 1.25, [880.0, 1108.7, 1318.5], 0.035, 0.05)
 swell(K + 3.6, 0.7, 0.08, 900, 200)
 # F · deploy (33.4-40.9): git push is typed, the build bar runs, it ships, the live page opens beside it
-E = 33.4
+E = 32.4
 pad(E, 7.5, [196.0, 293.7, 392.0], 0.04)
 pop(E + 0.12, 0.1, 300, 600)
 keys(E + 0.55, 8, 0.065, 0.1, 500, 18); S.place(take("key", 2400), t=E + 1.1, gain=0.1, send=0.25)
