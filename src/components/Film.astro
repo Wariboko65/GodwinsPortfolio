@@ -1,0 +1,88 @@
+---
+// Motion-graphics introduction. Nothing downloads until the visitor presses play
+// (preload="none"), and it never autoplays, so it costs only the cover image.
+interface Props {
+  name: 'general' | 'software' | 'engineering';
+  kicker: string;
+  title: string;
+  description: string; // what the film shows, for people who can't or won't play it
+  duration: string; // e.g. "0:36"
+  tone?: 'dark' | 'light';
+}
+const { name, kicker, title, description, duration, tone = 'dark' } = Astro.props;
+const id = `film-${name}`;
+---
+
+<section class={`film film--${tone}`} aria-labelledby={`${id}-t`}>
+  <div class="film-text">
+    <p class="film-kicker">{kicker} · {duration}</p>
+    <h2 id={`${id}-t`}>{title}</h2>
+    <p class="film-desc" id={`${id}-d`}>{description}</p>
+  </div>
+  <div class="film-frame">
+    <video
+      controls
+      playsinline
+      preload="none"
+      poster={`/video/intro-${name}.jpg`}
+      width="1920"
+      height="1080"
+      aria-describedby={`${id}-d`}
+    >
+      <source src={`/video/intro-${name}.mp4`} type="video/mp4" />
+      <a href={`/video/intro-${name}.mp4`}>Download the film (MP4)</a>
+    </video>
+  </div>
+</section>
+
+<style>
+  .film {
+    display: grid;
+    gap: var(--space-l);
+    align-items: center;
+  }
+
+  .film-text {
+    display: grid;
+    gap: var(--space-s);
+    max-width: 30rem;
+  }
+
+  .film-kicker {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.75;
+  }
+
+  .film h2 {
+    font-size: var(--step-2);
+  }
+
+  .film-desc {
+    font-size: var(--step--1);
+    opacity: 0.8;
+  }
+
+  .film-frame {
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+    background: #000;
+  }
+
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  @media (min-width: 56rem) {
+    .film {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: var(--space-2xl);
+    }
+  }
+</style>
